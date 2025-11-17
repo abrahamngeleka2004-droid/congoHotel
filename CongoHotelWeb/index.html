@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Congo Hotel - Connexion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern-cloud-design.css">
+    <link rel="stylesheet" href="css/buttons-redesign.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #f5f7fb 0%, #eef2ff 55%, #f9fbff 100%);
+            position: relative;
+        }
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-repeat: no-repeat;
+        }
+        body::before {
+            background-image: radial-gradient(circle at 18% 15%, rgba(99, 102, 241, 0.18), transparent 45%);
+        }
+        body::after {
+            background-image: radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.14), transparent 50%);
+        }
+        .auth-wrapper {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 2.5rem 1.5rem;
+        }
+        .auth-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 520px) minmax(0, 420px);
+            gap: 3rem;
+            width: 100%;
+            max-width: 1080px;
+            align-items: stretch;
+        }
+        .auth-left {
+            background: linear-gradient(135deg, #3b82f6 0%, #4338ca 55%, #312e81 100%);
+            color: #ffffff;
+            border-radius: 28px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 28px 60px rgba(67, 56, 202, 0.22);
+        }
+        .auth-left::before,
+        .auth-left::after {
+            content: '';
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(50px);
+            opacity: 0.35;
+        }
+        .auth-left::before {
+            width: 280px;
+            height: 280px;
+            background: rgba(96, 165, 250, 0.55);
+            top: -90px;
+            left: -80px;
+        }
+        .auth-left::after {
+            width: 220px;
+            height: 220px;
+            background: rgba(139, 92, 246, 0.45);
+            bottom: -110px;
+            right: -90px;
+        }
+        .auth-left-content {
+            position: relative;
+            z-index: 1;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 2.5rem;
+        }
+        .brand-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+        }
+        .brand span {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-size: 2.45rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .hero-subtitle {
+            max-width: 400px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: rgba(226, 232, 240, 0.9);
+        }
+
+        .auth-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 24px 68px rgba(15, 23, 42, 0.12);
+            padding: 2.75rem 2.5rem 2.4rem;
+            width: 100%;
+            max-width: 430px;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            position: relative;
+        }
+        .login-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.6rem;
+        }
+        .login-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: linear-gradient(140deg, #3b82f6 0%, #6366f1 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.22);
+        }
+        .login-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.35rem;
+        }
+        .login-subtitle {
+            font-size: 0.95rem;
+            color: #67748b;
+            text-align: center;
+        }
+        .login-divider {
+            width: 42px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+            border-radius: 999px;
+            margin: 1.2rem auto 1.6rem;
+        }
+        .form-group {
+            margin-bottom: 1.1rem;
+            text-align: left;
+            position: relative;
+        }
+        #login-form {
+            display: grid;
+            gap: 1.15rem;
+        }
+        .form-label {
+            display: none;
+        }
+        .form-control {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.9rem 2.75rem 0.9rem 2.75rem;
+            font-size: 0.97rem;
+            color: #0f172a;
+            transition: all 0.25s ease;
+            box-shadow: none;
+        }
+        .form-control:focus {
+            border-color: #3b82f6;
+            background: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.12);
+        }
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+        .form-icon {
+            position: absolute;
+            left: 0.95rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3b82f6;
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 0.95rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.15rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: color 0.2s ease;
+        }
+        .toggle-password:hover {
+            color: #2563eb;
+        }
+        .forgot-password {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .forgot-password:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        .login-error {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+            display: none;
+            font-size: 0.95rem;
+            padding: 0.75rem;
+            background: rgba(248, 113, 113, 0.12);
+            border-radius: 10px;
+            border: 1px solid rgba(248, 113, 113, 0.25);
+        }
+        .register-link {
+            margin-top: 1.8rem;
+            font-size: 0.95rem;
+            color: #6b7280;
+        }
+        .register-link a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 0.2rem;
+            transition: color 0.3s ease;
+        }
+        .register-link a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        .secondary-actions {
+            margin-bottom: 0.6rem;
+            text-align: right;
+        }
+        .logo-container, .logo, .bg-halo-left, .bg-halo-right, .bubble-bg { display: none; }
+        @media (max-width: 992px) {
+            .auth-wrapper {
+                padding: 2rem 1rem 3rem;
+            }
+            .auth-shell {
+                grid-template-columns: 1fr;
+                gap: 2.4rem;
+            }
+            .auth-left {
+                order: 2;
+                border-radius: 24px;
+            }
+            .auth-right {
+                order: 1;
+            }
+        }
+        @media (max-width: 768px) {
+            .auth-left {
+                padding: 2.2rem 1.8rem;
+            }
+            .auth-right {
+                padding: 0;
+            }
+            .login-container {
+                margin: 0;
+                border-radius: 20px;
+                padding: 2.4rem 1.6rem 2rem;
+            }
+        }
+        @media (max-width: 500px) {
+            .auth-wrapper {
+                padding: 1.5rem 1rem 2.5rem;
+            }
+            .auth-left {
+                border-radius: 22px;
+                padding: 2rem 1.5rem;
+            }
+            .login-container {
+                padding: 2.1rem 1.25rem 1.8rem;
+                border-radius: 18px;
+            }
+            .forgot-password {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-shell">
+            <div class="auth-left">
+                <div class="auth-left-content">
+                    <div class="brand">
+                        <div class="brand-badge"><i class="fas fa-gem"></i></div>
+                        <span>Congo Hotel Management Suite</span>
+                    </div>
+                    <h1 class="hero-title">Gestion hôtelière simplifiée et sécurisée</h1>
+                    <p class="hero-subtitle">
+                        Accédez à votre espace administrateur et poursuivez la gestion de vos opérations hôtelières en toute sérénité.
+                    </p>
+                </div>
+            </div>
+            <div class="auth-right">
+                <div class="login-container">
+                    <div class="login-header">
+                        <div class="login-badge">CH</div>
+                        <div class="login-title">Connexion</div>
+                        <p class="login-subtitle">Entrez vos identifiants professionnels pour continuer.</p>
+                    </div>
+                    <div class="login-divider"></div>
+                    <div class="login-error" id="login-error">Identifiants invalides. Veuillez réessayer.</div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <span class="form-icon"><i class="fas fa-user"></i></span>
+                            <input type="email" id="login" class="form-control" placeholder="Adresse email professionnelle" autocomplete="username" />
+                        </div>
+                        <div class="form-group">
+                            <span class="form-icon"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="motDePasse" class="form-control" placeholder="Mot de passe" autocomplete="current-password" />
+                            <span class="toggle-password" id="togglePassword"><i class="fas fa-eye"></i></span>
+                        </div>
+                        <div class="secondary-actions">
+                            <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                        </div>
+                        <button type="button" class="btn btn-modern-primary w-100" onclick="seConnecter()">Se connecter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script>
+        // Fonction de connexion appelée par le bouton
+        function seConnecter() {
+            const login = document.getElementById('login').value.trim();
+            const password = document.getElementById('motDePasse').value;
+            
+            // Appel direct de l'API sans passer par le formulaire
+            authenticateUser(login, password);
+        }
+        
+        // Fonction d'authentification avec configuration centralisée
+        async function authenticateUser(login, password) {
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.style.display = 'none';
+            
+            try {
+                console.log('🔐 Tentative d\'authentification...');
+                
+                // Vérifier si c'est le mode démo
+                if (login === 'demo' && password === 'demo') {
+                    console.log('🎭 Connexion en mode démo');
+                    const demoUser = {
+                        idUtilisateur: 1,
+                        nomUtilisateur: 'Admin',
+                        prenomUtilisateur: 'Démo',
+                        loginUtilisateur: 'demo',
+                        nomRole: 'Administrateur',
+                        nomSite: 'Congo Hotel',
+                        raisonSocial: 'Congo Hotel Group'
+                    };
+                    
+                    // Stocker les données utilisateur
+                    sessionStorage.setItem('user', JSON.stringify(demoUser));
+                    
+                    // Stocker les variables publiques
+                    window.currentUser = demoUser;
+                    window.userId = demoUser.idUtilisateur;
+                    window.userName = `${demoUser.prenomUtilisateur} ${demoUser.nomUtilisateur}`;
+                    window.userRole = demoUser.nomRole;
+                    window.userSite = demoUser.nomSite;
+                    window.userSociete = demoUser.raisonSocial;
+                    
+                    // Rediriger vers le dashboard
+                    console.log('🔄 Redirection vers pages/dashboard.html');
+                    window.location.href = "pages/dashboard.html";
+                    return;
+                }
+                
+                // Utilisation de la configuration centralisée
+                const API_BASE_URL = 'https://192.168.1.131:7106';
+                const AUTHENTICATE_ENDPOINT = '/api/Utilisateurs/authenticate';
+                const url = API_BASE_URL + AUTHENTICATE_ENDPOINT;
+                
+                console.log('🌐 URL d\'authentification:', url);
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        login: login,
+                        motDePasse: password
+                    })
+                });
+                
+                console.log('📡 Réponse reçue:', response.status);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('✅ Authentification réussie:', data);
+                    
+                    // Vérifier si l'authentification a réussi
+                    if (data && (data.idUtilisateur > 0 || data.IdUtilisateur > 0)) {
+                        // Créer une copie des données sans la photo pour éviter le quota
+                        const userDataForStorage = { ...data };
+                        delete userDataForStorage.photoUtilisateur;
+                        delete userDataForStorage.PhotoUtilisateur;
+                        
+                        try {
+                            // Stocker les données utilisateur (sans la photo)
+                            sessionStorage.setItem('user', JSON.stringify(userDataForStorage));
+                            
+                            // Stocker les variables publiques
+                            window.currentUser = data;
+                            window.userId = data.idUtilisateur || data.IdUtilisateur;
+                            window.userName = `${data.nomUtilisateur || data.NomUtilisateur} ${data.prenomUtilisateur || data.PrenomUtilisateur}`;
+                            window.userRole = data.nomRole || data.NomRole;
+                            window.userSite = data.nomSite || data.NomSite;
+                            window.userSociete = data.raisonSocial || data.RaisonSocial;
+                            
+                            // Rediriger vers le dashboard
+                            console.log('🔄 Redirection vers pages/dashboard.html');
+                            window.location.href = "pages/dashboard.html";
+                        } catch (storageError) {
+                            console.error('❌ Erreur de stockage:', storageError);
+                            if (storageError.name === 'QuotaExceededError') {
+                                errorDiv.textContent = 'Erreur de stockage: Les données utilisateur sont trop volumineuses. Contactez l\'administrateur.';
+                            } else {
+                                errorDiv.textContent = 'Erreur lors du stockage des données utilisateur.';
+                            }
+                            errorDiv.style.display = 'block';
+                        }
+                    } else {
+                        errorDiv.textContent = 'Identifiants invalides. Veuillez réessayer.';
+                        errorDiv.style.display = 'block';
+                    }
+                } else if (response.status === 401) {
+                    errorDiv.textContent = 'Identifiants incorrects. Veuillez réessayer.';
+                    errorDiv.style.display = 'block';
+                } else if (response.status === 404) {
+                    errorDiv.textContent = 'Utilisateur non trouvé.';
+                    errorDiv.style.display = 'block';
+                } else {
+                    const errorText = await response.text();
+                    console.error('❌ Erreur d\'authentification:', response.status, errorText);
+                    errorDiv.textContent = `Erreur ${response.status}: Problème de connexion au serveur.`;
+                    errorDiv.style.display = 'block';
+                }
+                
+            } catch (error) {
+                console.error('❌ Erreur de connexion:', error);
+                let messageErreur = 'Erreur de connexion au serveur.';
+                
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    messageErreur = 'Impossible de joindre le serveur';
+                }
+                
+                errorDiv.textContent = messageErreur;
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        // Fonction pour nettoyer le stockage si nécessaire
+        function cleanupStorage() {
+            try {
+                // Vérifier la taille du sessionStorage
+                let totalSize = 0; 
+                for (let key in sessionStorage) {
+                    if (sessionStorage.hasOwnProperty(key)) {
+                        totalSize += sessionStorage[key].length;
+                    }
+                }
+                
+                // Si la taille dépasse 4MB, nettoyer
+                if (totalSize > 4 * 1024 * 1024) {
+                    console.log('Nettoyage du sessionStorage - taille actuelle:', totalSize, 'bytes');
+                    sessionStorage.clear();
+                }
+            } catch (error) {
+                console.warn('Erreur lors du nettoyage du stockage:', error);
+            }
+        }
+
+        // Nettoyer le stockage au chargement
+        cleanupStorage();
+
+        // Variables publiques pour stocker les données utilisateur
+        window.currentUser = null;
+        window.userId = null;
+        window.userName = null;
+        window.userRole = null;
+        window.userSite = null;
+        window.userSociete = null;
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Page de connexion Congo Hotel chargée');
+            console.log('📡 Configuration API:', window.API_CONFIG ? 'Chargée' : 'Non chargée');
+        });
+
+        // Afficher/masquer le mot de passe
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('motDePasse');
+            const togglePassword = document.getElementById('togglePassword');
+            togglePassword.addEventListener('click', function() {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+                this.innerHTML = isPassword ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+            });
+        });
+    </script>
+</body>
+</html>

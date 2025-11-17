@@ -1,0 +1,623 @@
+﻿<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CongoHotel - Réservations</title>
+    <!-- Script pour appliquer le mode sombre immédiatement (évite le flash) -->
+    <script>
+        (function() {
+            try {
+                // Vérifier si le mode sombre est activé dans localStorage
+                let darkMode = false;
+                
+                // Vérifier d'abord dans appPreferences
+                const appPrefs = localStorage.getItem('appPreferences');
+                if (appPrefs) {
+                    try {
+                        const prefs = JSON.parse(appPrefs);
+                        if (typeof prefs.darkMode === 'boolean') {
+                            darkMode = prefs.darkMode;
+                        }
+                    } catch(e) {}
+                }
+                
+                // Fallback vers localStorage.darkMode
+                if (!darkMode && localStorage.getItem('darkMode') === 'true') {
+                    darkMode = true;
+                }
+                
+                // Fonction pour appliquer ou retirer le mode sombre
+                function applyDarkModeClass(shouldBeDark) {
+                    // documentElement existe toujours, même avant le body
+                    if (shouldBeDark) {
+                        document.documentElement.classList.add('dark-mode');
+                    } else {
+                        document.documentElement.classList.remove('dark-mode');
+                    }
+                    
+                    // Ajouter/retirer au body s'il existe déjà, sinon attendre
+                    if (document.body) {
+                        if (shouldBeDark) {
+                            document.body.classList.add('dark-mode');
+                        } else {
+                            document.body.classList.remove('dark-mode');
+                        }
+                    } else {
+                        // Observer pour ajouter/retirer la classe dès que body est créé
+                        const observer = new MutationObserver(function(mutations) {
+                            if (document.body) {
+                                if (shouldBeDark) {
+                                    document.body.classList.add('dark-mode');
+                                } else {
+                                    document.body.classList.remove('dark-mode');
+                                }
+                                observer.disconnect();
+                            }
+                        });
+                        observer.observe(document.documentElement, { childList: true, subtree: true });
+                    }
+                }
+                
+                // Appliquer ou retirer le mode sombre selon l'état
+                applyDarkModeClass(darkMode);
+            } catch(e) {
+                // En cas d'erreur, s'assurer que le mode sombre est désactivé
+                document.documentElement.classList.remove('dark-mode');
+                if (document.body) {
+                    document.body.classList.remove('dark-mode');
+                }
+            }
+        })();
+    </script>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Modern Dashboard CSS -->
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        /* Styles spécifiques pour la page réservations */
+        .search-filter-bar {
+            background: var(--bg-white, #ffffff);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--primary-lighter, rgba(219, 234, 254, 0.6));
+        }
+        
+        /* Support du mode sombre */
+        .dark-mode .search-filter-bar {
+            background: #2d2d2d !important;
+            border-color: #404040 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        /* Alignement des boutons d'action au centre */
+        #table-reservations td:last-child {
+            text-align: center !important;
+            vertical-align: middle;
+        }
+        
+        /* Conteneur pour les boutons d'action - alignement horizontal */
+        .table-actions {
+            display: flex !important;
+            gap: 8px !important;
+            justify-content: center !important;
+            align-items: center !important;
+            flex-wrap: nowrap !important; /* Empêche le retour à la ligne */
+            width: 100%;
+            margin: 0 auto;
+            white-space: nowrap; /* Empêche la coupure de ligne */
+        }
+        
+        /* Style des boutons d'action */
+        .table-actions .btn {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 10px;
+            min-width: 40px;
+            height: 40px;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0; /* Empêche la réduction de taille */
+            white-space: nowrap; /* Empêche la coupure du texte */
+        }
+        
+        /* Alignement du header Actions */
+        #table-reservations thead th:last-child {
+            text-align: center !important;
+        }
+        
+        /* Alignement colonne Statut - centré */
+        #table-reservations th:nth-child(6),
+        #table-reservations tbody td:nth-child(6) {
+            text-align: center !important;
+        }
+        
+        /* Alignement des badges de statut */
+        #table-reservations tbody td:nth-child(6) .badge {
+            display: inline-block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Gestion des Réservations</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <!-- Bouton pour ouvrir le modal -->
+            <div class="mb-3 text-end">
+                <button class="btn btn-modern-primary" data-bs-toggle="modal" data-bs-target="#modalReservation">
+                    <i class="fas fa-calendar-plus me-2"></i>Ajouter une Réservation
+                </button>
+            </div>
+            
+            <!-- Barre de recherche et filtres -->
+            <div class="search-filter-bar mb-3">
+                <div class="row g-2">
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" placeholder="Rechercher..." id="searchInput">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="statutFilter">
+                            <option value="">Statut</option>
+                            <option value="Confirmée">Confirmée</option>
+                            <option value="Annulée">Annulée</option>
+                            <option value="En attente">En attente</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="modePaiementFilter">
+                            <option value="">Mode de paiement</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Carte">Carte</option>
+                            <option value="Mobile-Money">Mobile-Money</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" id="dateDebutFilter" placeholder="Date début">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" id="dateFinFilter" placeholder="Date fin">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-modern-outline w-100" id="clearFilters">
+                            <i class="fas fa-times me-2"></i>Effacer
+                        </button>
+                    </div>
+                </div>
+            </div>
+                <!-- Modal pour le formulaire réservation -->
+                <div class="modal fade" id="modalReservation" tabindex="-1" aria-labelledby="modalReservationLabel" aria-hidden="true">
+                  <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="modalReservationLabel">Ajouter une réservation</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                      </div>
+                      <div class="modal-body">
+                        <form id="form-reservation">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label for="idClientInput" class="form-label">Client *</label>
+                                <input type="text" class="form-control" id="idClientInput" list="clientsList" placeholder="Tapez ou sélectionnez un client" autocomplete="off" required>
+                                <datalist id="clientsList">
+                                  <!-- Les clients seront chargés ici dynamiquement -->
+                                </datalist>
+                                <input type="hidden" id="idClient" name="idClient">
+                                <small class="text-muted">Vous pouvez taper pour rechercher un client existant</small>
+                              </div>
+                              <div class="mb-3">
+                                <label for="idTypeCatalogue" class="form-label">Type de Chambre *</label>
+                                <select class="form-select" id="idTypeCatalogue" name="idTypeCatalogue" required>
+                                  <option value="" disabled selected>Sélectionner un type de chambre</option>
+                                </select>
+                                <small class="text-muted">Une chambre disponible sera attribuée automatiquement</small>
+                              </div>
+                              <div class="mb-3">
+                                <label for="dateDebut" class="form-label">Date d'arrivée *</label>
+                                <input type="date" class="form-control" id="dateDebut" name="dateDebut" required>
+                              </div>
+                              <div class="mb-3">
+                                <label for="dateFin" class="form-label">Date de départ *</label>
+                                <input type="date" class="form-control" id="dateFin" name="dateFin" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label for="montantReservation" class="form-label">Montant *</label>
+                                <input type="number" class="form-control" id="montantReservation" name="montantReservation" required min="0" step="0.01">
+                                <small class="text-muted">Auto-rempli, modifiable si nécessaire</small>
+                              </div>
+                              <div class="mb-3">
+                                <label for="statut" class="form-label">Statut *</label>
+                                <select class="form-select" id="statut" name="statut" required>
+                                  <option value="En attente">En attente</option>
+                                  <option value="Confirmée">Confirmée</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <label for="modePaiement" class="form-label">Mode de paiement *</label>
+                                <select class="form-select" id="modePaiement" name="modePaiement" required>
+                                  <option value="" disabled selected>Sélectionner un mode</option>
+                                  <option value="Cash">Cash</option>
+                                  <option value="Carte Bancaire">Carte Bancaire</option>
+                                  <option value="Mobile Money">Mobile Money</option>
+                                  <option value="Virement">Virement</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <label for="commentaire" class="form-label">Commentaire (optionnel)</label>
+                                <textarea class="form-control" id="commentaire" name="commentaire" rows="2" placeholder="Notes ou instructions spéciales"></textarea>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            <!-- Liste des réservations -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h5>Liste des Réservations</h5>
+                </div>
+                <div class="card-body-modern">
+                    <div class="table-responsive">
+                        <table class="modern-table" id="table-reservations">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Catalogue</th>
+                                    <th>Site</th>
+                                    <th>Date début</th>
+                                    <th>Date fin</th>
+                                    <th>Statut</th>
+                                    <th>Date réservation</th>
+                                    <th>Mode paiement</th>
+                                    <th>Montant</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Les réservations seront ajoutées ici dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/user-preferences-manager.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/logout-handler.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script src="../js/reservation.js"></script>
+    <script src="../js/utilisateur.js"></script>
+    
+    <script>
+        // Appliquer le thème dès que les scripts sont chargés
+        (function() {
+            // Attendre que appearanceManager soit disponible
+            function initTheme() {
+                if (window.appearanceManager) {
+                    // Forcer l'application du thème
+                    window.appearanceManager.loadPreferences();
+                    window.appearanceManager.applyAll();
+                    console.log('🎨 Thème initialisé:', window.appearanceManager.currentTheme);
+                } else {
+                    // Réessayer après un court délai
+                    setTimeout(initTheme, 50);
+                }
+            }
+            initTheme();
+        })();
+    </script>
+    
+    <script>
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            // Avatar avec initiales
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Fonction pour appliquer le thème de manière robuste
+        function applyThemeToPage() {
+            // Attendre que appearanceManager soit disponible
+            if (window.appearanceManager) {
+                // Recharger les préférences et appliquer le thème
+                window.appearanceManager.loadPreferences();
+                window.appearanceManager.applyAll();
+                
+                // Forcer l'application du mode sombre/clair
+                const body = document.body;
+                const root = document.documentElement;
+                if (window.appearanceManager.isDarkMode) {
+                    body.classList.add('dark-mode');
+                    root.classList.add('dark-mode');
+                } else {
+                    body.classList.remove('dark-mode');
+                    root.classList.remove('dark-mode');
+                }
+                
+                console.log('✅ Thème appliqué - Mode sombre:', window.appearanceManager.isDarkMode, 'Thème:', window.appearanceManager.currentTheme);
+            } else {
+                // Réessayer après un court délai si appearanceManager n'est pas encore chargé
+                setTimeout(applyThemeToPage, 100);
+            }
+        }
+
+        // Gestionnaire de déconnexion direct (fallback si session-manager.js n'est pas encore chargé)
+        function setupLogoutButton() {
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn && !logoutBtn.hasAttribute('data-logout-configured')) {
+                // Marquer comme configuré pour éviter les doublons
+                logoutBtn.setAttribute('data-logout-configured', 'true');
+                
+                // Ajouter l'écouteur direct
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Désactiver le bouton immédiatement
+                    this.disabled = true;
+                    this.style.opacity = '0.6';
+                    this.style.cursor = 'not-allowed';
+                    
+                    // Utiliser handleLogout si disponible, sinon déconnexion directe
+                    if (typeof handleLogout === 'function') {
+                        handleLogout();
+                    } else {
+                        // Déconnexion directe en fallback
+                        try {
+                            sessionStorage.clear();
+                            localStorage.removeItem('user');
+                            window.location.href = '../index.html';
+                        } catch(err) {
+                            window.location.replace('../index.html');
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Configurer le bouton dès que possible (même avant DOMContentLoaded)
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupLogoutButton);
+        } else {
+            setupLogoutButton();
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            
+            // Configurer le bouton de déconnexion immédiatement
+            setupLogoutButton();
+            
+            // Marquer le menu actif
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Appliquer le thème immédiatement
+            applyThemeToPage();
+            
+            // Fonction pour obtenir l'état actuel du mode sombre
+            function getCurrentDarkMode() {
+                let darkMode = false;
+                const appPrefs = localStorage.getItem('appPreferences');
+                if (appPrefs) {
+                    try {
+                        const prefs = JSON.parse(appPrefs);
+                        if (typeof prefs.darkMode === 'boolean') {
+                            darkMode = prefs.darkMode;
+                        }
+                    } catch(e) {}
+                }
+                if (!darkMode && localStorage.getItem('darkMode') === 'true') {
+                    darkMode = true;
+                }
+                return darkMode;
+            }
+            
+            // Variables pour suivre l'état actuel (initialisées après le premier appel)
+            let lastDarkMode = getCurrentDarkMode();
+            let lastColorTheme = localStorage.getItem('colorTheme') || 'default';
+            let lastAppPreferences = localStorage.getItem('appPreferences');
+            
+            // Fonction pour vérifier les changements
+            function checkForThemeChanges() {
+                // Vérifier le mode sombre
+                const currentDarkMode = getCurrentDarkMode();
+                
+                // Vérifier le thème de couleur
+                const currentColorTheme = localStorage.getItem('colorTheme') || 'default';
+                
+                // Vérifier appPreferences
+                const currentAppPreferences = localStorage.getItem('appPreferences');
+                
+                // Si quelque chose a changé, réappliquer le thème
+                if (currentDarkMode !== lastDarkMode || 
+                    currentColorTheme !== lastColorTheme || 
+                    currentAppPreferences !== lastAppPreferences) {
+                    
+                    console.log('🔄 Changement détecté - DarkMode:', currentDarkMode, 'Ancien:', lastDarkMode);
+                    
+                    lastDarkMode = currentDarkMode;
+                    lastColorTheme = currentColorTheme;
+                    lastAppPreferences = currentAppPreferences;
+                    
+                    // Forcer l'application immédiate
+                    applyThemeToPage();
+                }
+            }
+            
+            // Vérifier périodiquement les changements (pour la même page) - plus fréquent
+            setInterval(checkForThemeChanges, 100);
+            
+            // Écouter les changements de thème depuis d'autres pages/onglets
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'colorTheme' || e.key === 'appPreferences' || e.key === 'userPreferences' || e.key === 'darkMode') {
+                    applyThemeToPage();
+                    checkForThemeChanges();
+                }
+            });
+            
+            // Écouter les changements de thème via un événement personnalisé
+            document.addEventListener('themeChanged', function() {
+                applyThemeToPage();
+                checkForThemeChanges();
+            });
+            
+            // Écouter les changements de mode sombre via un événement personnalisé
+            document.addEventListener('darkModeChanged', function(e) {
+                applyThemeToPage();
+                checkForThemeChanges();
+            });
+        });
+        
+        // Appliquer le thème aussi avant que le DOM soit complètement chargé
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyThemeToPage);
+        } else {
+            // Le DOM est déjà chargé
+            applyThemeToPage();
+        }
+    </script>
+</body>
+</html> 

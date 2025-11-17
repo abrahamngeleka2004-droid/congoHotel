@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Mode Sombre - CongoHotel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* Mode sombre */
+        .dark-mode {
+            background: #1a1a1a !important;
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .card {
+            background: #2d2d2d !important;
+            color: #e0e0e0 !important;
+            border: 1px solid #404040 !important;
+        }
+
+        .dark-mode .form-control {
+            background: #404040 !important;
+            border: 1px solid #555555 !important;
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .form-control:focus {
+            background: #4a4a4a !important;
+            border-color: #1976d2 !important;
+            color: #e0e0e0 !important;
+            box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25) !important;
+        }
+
+        .dark-mode .form-check-label {
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .form-check-input:checked {
+            background-color: #1976d2 !important;
+            border-color: #1976d2 !important;
+        }
+
+        .dark-mode .form-check-input {
+            background-color: #404040 !important;
+            border-color: #555555 !important;
+        }
+
+        .dark-mode .btn-primary {
+            background: #1976d2 !important;
+            border-color: #1976d2 !important;
+        }
+
+        .dark-mode .btn-primary:hover {
+            background: #1565c0 !important;
+            border-color: #1565c0 !important;
+        }
+
+        /* Indicateur */
+        .dark-mode-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1976d2;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dark-mode-indicator.dark {
+            background: #ff6b35;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .test-section {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Indicateur de mode sombre -->
+    <div class="dark-mode-indicator" id="darkModeIndicator">
+        <i class="fas fa-sun me-1"></i>Mode sombre activé
+    </div>
+
+    <div class="test-container">
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-moon me-2"></i>Test Mode Sombre CongoHotel</h3>
+            </div>
+            <div class="card-body">
+                <div class="test-section">
+                    <h5>Contrôle du Mode Sombre</h5>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="darkMode">
+                        <label class="form-check-label" for="darkMode">
+                            <i class="fas fa-moon me-2"></i>Mode sombre
+                        </label>
+                    </div>
+                </div>
+
+                <div class="test-section">
+                    <h5>Éléments de Test</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Champ de texte</label>
+                        <input type="text" class="form-control" placeholder="Tapez quelque chose...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Zone de texte</label>
+                        <textarea class="form-control" rows="3" placeholder="Zone de texte..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sélection</label>
+                        <select class="form-control">
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                            <option>Option 3</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="test-section">
+                    <h5>Boutons</h5>
+                    <button class="btn btn-primary me-2">
+                        <i class="fas fa-check me-1"></i>Bouton Principal
+                    </button>
+                    <button class="btn btn-outline-primary me-2">
+                        <i class="fas fa-info me-1"></i>Bouton Secondaire
+                    </button>
+                    <button class="btn btn-success">
+                        <i class="fas fa-save me-1"></i>Bouton Succès
+                    </button>
+                </div>
+
+                <div class="test-section">
+                    <h5>Informations</h5>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Ceci est un message d'information pour tester l'affichage en mode sombre.
+                    </div>
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Mode sombre fonctionnel ! L'interface s'adapte automatiquement.
+                    </div>
+                </div>
+
+                <div class="test-section">
+                    <h5>Navigation</h5>
+                    <div class="d-flex gap-2">
+                        <a href="pages/parametres.html" class="btn btn-outline-primary">
+                            <i class="fas fa-cog me-1"></i>Page Paramètres
+                        </a>
+                        <a href="pages/dashboard.html" class="btn btn-outline-secondary">
+                            <i class="fas fa-chart-line me-1"></i>Dashboard
+                        </a>
+                        <a href="index.html" class="btn btn-outline-info">
+                            <i class="fas fa-home me-1"></i>Accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let isDarkMode = false;
+
+        // Fonction pour basculer le mode sombre
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const darkModeSwitch = document.getElementById('darkMode');
+            const indicator = document.getElementById('darkModeIndicator');
+            
+            if (isDarkMode) {
+                // Activer le mode sombre
+                body.classList.add('dark-mode');
+                darkModeSwitch.checked = true;
+                
+                // Afficher l'indicateur
+                indicator.classList.add('show', 'dark');
+                indicator.innerHTML = '<i class="fas fa-moon me-1"></i>Mode sombre activé';
+                
+                // Sauvegarder la préférence
+                localStorage.setItem('darkMode', 'true');
+                
+                console.log('🌙 Mode sombre activé');
+            } else {
+                // Désactiver le mode sombre
+                body.classList.remove('dark-mode');
+                darkModeSwitch.checked = false;
+                
+                // Masquer l'indicateur
+                indicator.classList.remove('show', 'dark');
+                indicator.innerHTML = '<i class="fas fa-sun me-1"></i>Mode clair activé';
+                
+                // Sauvegarder la préférence
+                localStorage.setItem('darkMode', 'false');
+                
+                console.log('☀️ Mode clair activé');
+            }
+            
+            // Masquer l'indicateur après 3 secondes
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fonction pour charger les préférences
+        function loadPreferences() {
+            const savedDarkMode = localStorage.getItem('darkMode');
+            if (savedDarkMode === 'true') {
+                isDarkMode = true;
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkMode').checked = true;
+                console.log('🌙 Mode sombre restauré depuis les préférences');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger les préférences
+            loadPreferences();
+            
+            // Événement pour le mode sombre
+            document.getElementById('darkMode').addEventListener('change', toggleDarkMode);
+            
+            console.log('🧪 Page de test du mode sombre initialisée');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CongoHotel - Documentation</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Modern Dashboard CSS -->
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        .doc-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .doc-section h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .doc-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .doc-item:hover {
+            background: #f8fafc;
+            transform: translateX(5px);
+        }
+        
+        .doc-item h5 {
+            color: #334155;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .doc-item p {
+            color: #64748b;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+        
+        .search-box {
+            margin-bottom: 2rem;
+        }
+        
+        .dark-mode .doc-section {
+            background: #2d2d2d !important;
+            border: 1px solid #404040 !important;
+        }
+        
+        .dark-mode .doc-section h3 {
+            color: #ffffff !important;
+            border-bottom-color: #404040 !important;
+        }
+        
+        .dark-mode .doc-item {
+            border-color: #404040 !important;
+        }
+        
+        .dark-mode .doc-item:hover {
+            background: #3a3a3a !important;
+        }
+        
+        .dark-mode .doc-item h5 {
+            color: #e0e0e0 !important;
+        }
+        
+        .dark-mode .doc-item p {
+            color: #b0b0b0 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1><i class="fas fa-book me-2"></i>Documentation</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <div class="search-box">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" class="form-control" id="searchDocs" placeholder="Rechercher dans la documentation...">
+                </div>
+            </div>
+
+            <!-- Section Démarrage rapide -->
+            <div class="doc-section">
+                <h3><i class="fas fa-rocket me-2"></i>Démarrage rapide</h3>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-user-plus text-primary"></i>Ajouter un client</h5>
+                    <p>Pour ajouter un nouveau client, cliquez sur le bouton "Ajouter Client" en haut de la page Clients. Remplissez les informations requises (nom, prénom, genre) et sauvegardez.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-calendar-check text-primary"></i>Créer une réservation</h5>
+                    <p>Accédez à la page Réservations, cliquez sur "Ajouter une réservation", sélectionnez le client, le catalogue, les dates et le statut. Le montant sera calculé automatiquement.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-credit-card text-primary"></i>Enregistrer un paiement</h5>
+                    <p>Dans la section Facturation, créez un nouveau paiement en sélectionnant la réservation concernée et le mode de paiement utilisé.</p>
+                </div>
+            </div>
+
+            <!-- Section Gestion -->
+            <div class="doc-section">
+                <h3><i class="fas fa-tasks me-2"></i>Gestion des données</h3>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-bed text-primary"></i>Gérer les catalogues</h5>
+                    <p>Les catalogues représentent les types de chambres disponibles. Créez, modifiez ou désactivez des catalogues depuis la page Catalogues.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-building text-primary"></i>Gérer les sociétés</h5>
+                    <p>Ajoutez et configurez les différentes sociétés de votre groupe hôtelier. Chaque société peut avoir plusieurs sites.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-map-marker-alt text-primary"></i>Gérer les sites</h5>
+                    <p>Créez et configurez les différents sites (hôtels) associés à vos sociétés. Chaque site peut avoir ses propres catalogues et tarifs.</p>
+                </div>
+            </div>
+
+            <!-- Section Rapports -->
+            <div class="doc-section">
+                <h3><i class="fas fa-chart-bar me-2"></i>Rapports et statistiques</h3>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-file-chart-line text-primary"></i>Générer un rapport</h5>
+                    <p>Accédez à la page Rapports pour générer des rapports mensuels, financiers, de clients, d'occupation ou de dépenses. Sélectionnez la période et cliquez sur "Imprimer".</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-chart-line text-primary"></i>Dashboard</h5>
+                    <p>Le tableau de bord affiche les statistiques principales : revenus, réservations, occupation et notifications récentes.</p>
+                </div>
+            </div>
+
+            <!-- Section Paramètres -->
+            <div class="doc-section">
+                <h3><i class="fas fa-cog me-2"></i>Paramètres et configuration</h3>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-palette text-primary"></i>Apparence</h5>
+                    <p>Personnalisez l'apparence de l'application : mode sombre, thème de couleur, taille de police depuis les Paramètres > Apparence.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-bell text-primary"></i>Notifications</h5>
+                    <p>Configurez vos préférences de notifications pour être alerté des nouvelles réservations, du stock faible et des paiements.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-shield-alt text-primary"></i>Sécurité</h5>
+                    <p>Gérez la sécurité de votre compte : délai d'expiration de session, déconnexion automatique et authentification à deux facteurs.</p>
+                </div>
+            </div>
+
+            <!-- Section FAQ -->
+            <div class="doc-section">
+                <h3><i class="fas fa-question-circle me-2"></i>Questions fréquentes</h3>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-question text-primary"></i>Comment modifier une réservation existante ?</h5>
+                    <p>Cliquez sur le bouton "Éditer" dans la colonne Actions du tableau des réservations. Modifiez les informations souhaitées et sauvegardez.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-question text-primary"></i>Puis-je annuler une réservation ?</h5>
+                    <p>Oui, vous pouvez changer le statut d'une réservation en "Annulée" depuis la page de modification de la réservation.</p>
+                </div>
+                
+                <div class="doc-item">
+                    <h5><i class="fas fa-question text-primary"></i>Comment exporter mes données ?</h5>
+                    <p>Les fonctionnalités d'export sont disponibles dans certains rapports. Utilisez les boutons d'export disponibles dans chaque section.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script>
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Recherche dans la documentation
+        document.getElementById('searchDocs')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const docItems = document.querySelectorAll('.doc-item');
+            
+            docItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            
+            // Marquer le menu actif
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+

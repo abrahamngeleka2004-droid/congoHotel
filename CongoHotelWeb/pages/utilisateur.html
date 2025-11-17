@@ -1,0 +1,934 @@
+﻿<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CongoHotel - Utilisateurs</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Modern Dashboard CSS -->
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        /* ========== STYLES PROFESSIONNELS PAGE UTILISATEURS ========== */
+        
+        /* Barre de recherche et filtres */
+        .search-filter-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            flex-wrap: nowrap;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+        
+        .filter-item label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0;
+        }
+        
+        .filter-item .form-control,
+        .filter-item select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .filter-item .form-control:focus,
+        .filter-item select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+        
+        .action-buttons-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+        
+        .action-buttons-group .btn {
+            height: fit-content;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+        
+        /* Alignement et espacement du tableau */
+        .table-responsive {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .modern-table {
+            width: 100%;
+            font-size: 0.75rem;
+            margin-bottom: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        /* En-têtes de colonnes professionnels */
+        .modern-table thead {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        
+        .modern-table th {
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.625rem;
+            letter-spacing: 0.3px;
+            padding: 0.625rem 0.5rem;
+            border: none;
+            white-space: nowrap;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        /* Alignement spécifique par colonne */
+        .modern-table th:nth-child(1),
+        .modern-table td:nth-child(1) { 
+            text-align: center; 
+            width: 48px;
+        }
+        
+        .modern-table th:nth-child(2),
+        .modern-table td:nth-child(2) { 
+            text-align: left; 
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .modern-table th:nth-child(5),
+        .modern-table td:nth-child(5) { 
+            text-align: center; 
+            width: 60px;
+        }
+        
+        .modern-table th:nth-child(6),
+        .modern-table td:nth-child(6) { 
+            text-align: center; 
+            width: 120px;
+        }
+        
+        .modern-table th:nth-child(9),
+        .modern-table th:nth-child(10),
+        .modern-table th:nth-child(11),
+        .modern-table td:nth-child(9),
+        .modern-table td:nth-child(10),
+        .modern-table td:nth-child(11) { 
+            text-align: center; 
+        }
+        
+        .modern-table th:nth-child(12),
+        .modern-table td:nth-child(12) { 
+            text-align: right !important; 
+            width: 150px;
+        }
+        
+        /* Cellules du tableau */
+        .modern-table td {
+            padding: 0.625rem 0.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+            background: white;
+            color: #475569;
+            font-size: 0.75rem;
+        }
+        
+        .modern-table tbody tr {
+            transition: all 0.2s ease;
+        }
+        
+        .modern-table tbody tr:hover {
+            background-color: #f8fafc;
+            box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
+            transform: translateY(-1px);
+        }
+        
+        /* Photo utilisateur professionnelle */
+        .user-photo-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-avatar-table {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        
+        .user-placeholder {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.6875rem;
+            box-shadow: 0 1px 4px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Badges professionnels - Réduits */
+        .badge {
+            padding: 0.1875rem 0.375rem;
+            font-size: 0.625rem;
+            font-weight: 600;
+            border-radius: 10px;
+            letter-spacing: 0.15px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+        
+        .badge.bg-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+            box-shadow: 0 1px 4px rgba(59, 130, 246, 0.25);
+        }
+        
+        /* Mode dark - remplacer les badges primary bleus */
+        .dark-mode .badge.bg-primary {
+            background: #404040 !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+        
+        .badge.bg-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            box-shadow: 0 1px 4px rgba(16, 185, 129, 0.25);
+        }
+        
+        .badge.bg-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+            box-shadow: 0 1px 4px rgba(239, 68, 68, 0.25);
+        }
+        
+        /* Style réduit pour LOGIN (code tag) */
+        code {
+            background: #f1f5f9 !important;
+            padding: 0.1875rem 0.375rem !important;
+            border-radius: 5px !important;
+            font-size: 0.625rem !important;
+            font-weight: 500 !important;
+            color: #64748b !important;
+            border: none !important;
+        }
+        
+        /* ========== BOUTONS D'ACTION PROFESSIONNELS ========== */
+        .table-actions {
+            display: flex !important;
+            gap: 0.375rem !important;
+            justify-content: flex-end !important;
+            align-items: center;
+            flex-wrap: nowrap;
+            width: 100%;
+            margin-left: auto;
+        }
+        
+        .table-actions .btn {
+            padding: 0.375rem !important;
+            font-size: 0.75rem !important;
+            border-radius: 6px !important;
+            min-width: 32px !important;
+            width: 32px !important;
+            height: 32px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-width: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Effet de brillance au hover */
+        .table-actions .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .table-actions .btn:hover::before {
+            left: 100%;
+        }
+        
+        .table-actions .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .table-actions .btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        /* Bouton Modifier (Bleu) */
+        .table-actions .btn-outline-primary {
+            color: #3b82f6;
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, rgba(59,130,246,0.05) 0%, rgba(37,99,235,0.05) 100%);
+        }
+        
+        .table-actions .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-color: #2563eb;
+            color: white;
+            box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+        }
+        
+        /* Bouton Supprimer (Rouge) */
+        .table-actions .btn-outline-danger {
+            color: #ef4444;
+            border-color: #ef4444;
+            background: linear-gradient(135deg, rgba(239,68,68,0.05) 0%, rgba(220,38,38,0.05) 100%);
+        }
+        
+        .table-actions .btn-outline-danger:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-color: #dc2626;
+            color: white;
+            box-shadow: 0 6px 20px rgba(239,68,68,0.4);
+        }
+        
+        /* Bouton Déconnecter (Orange) */
+        .table-actions .btn-outline-warning {
+            color: #f59e0b;
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245,158,11,0.05) 0%, rgba(217,119,6,0.05) 100%);
+        }
+        
+        .table-actions .btn-outline-warning:hover {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-color: #d97706;
+            color: white;
+            box-shadow: 0 6px 20px rgba(245,158,11,0.4);
+        }
+        
+        /* Bouton désactivé */
+        .table-actions .btn-secondary {
+            color: #94a3b8;
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .table-actions .btn-secondary:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Icônes dans les boutons */
+        .table-actions .btn i {
+            font-size: 0.8125rem !important;
+            margin: 0 !important;
+        }
+        
+        .table-actions .btn:hover i {
+            transform: scale(1.1);
+        }
+        
+        /* Tooltips personnalisés */
+        .table-actions .btn[title] {
+            position: relative;
+        }
+        
+        .table-actions .btn[title]:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 0.8rem;
+            background: #1e293b;
+            color: white;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .table-actions .btn[title]:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #1e293b;
+            margin-bottom: 2px;
+            z-index: 1000;
+        }
+        
+        /* Card header professionnel */
+        .card-header-modern {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .card-header-modern h5 {
+            margin: 0;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+        
+        /* Texte en gras pour les noms */
+        .modern-table td:nth-child(2) {
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        /* Style pour les dates et téléphones */
+        .modern-table td:nth-child(6),
+        .modern-table td:nth-child(7) {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        /* Style pour le login */
+        .modern-table td:nth-child(8) {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #0891b2;
+        }
+        
+        /* Responsive amélioré */
+        @media (max-width: 1600px) {
+            .modern-table {
+                font-size: 0.8rem;
+            }
+            
+            .modern-table th,
+            .modern-table td {
+                padding: 0.8rem 0.6rem;
+            }
+            
+            .user-avatar-table,
+            .user-placeholder {
+                width: 38px;
+                height: 38px;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .modern-table th,
+            .modern-table td {
+                padding: 0.6rem 0.4rem;
+            }
+            
+            .table-actions .btn {
+                min-width: 32px;
+                height: 32px;
+                padding: 0.4rem;
+            }
+        }
+        
+        /* Amélioration de l'espacement */
+        .card-body-modern {
+            padding: 0;
+        }
+        
+        /* Loading indicator professionnel */
+        #loading-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Messages d'erreur professionnels */
+        #error-message {
+            margin: 1rem 1.5rem 0 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #f59e0b;
+        }
+</style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+            </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item active">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Gestion des Utilisateurs</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                                    </button>
+                                </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <!-- Barre de recherche et filtres -->
+            <div class="search-filter-bar">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="searchInput">Rechercher</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Rechercher un utilisateur...">
+                    </div>
+                    <div class="filter-item">
+                        <label for="roleFilter">Rôle</label>
+                        <select id="roleFilter" class="form-control">
+                            <option value="">Tous les rôles</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="siteFilter">Site</label>
+                        <select id="siteFilter" class="form-control">
+                            <option value="">Tous les sites</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="action-buttons-group">
+                    <button class="btn btn-modern-primary" data-bs-toggle="modal" data-bs-target="#modalUtilisateur">
+                        <i class="fas fa-user-plus me-2"></i>Ajouter un Utilisateur
+                    </button>
+                </div>
+            </div>
+                          
+            <!-- Tableau des utilisateurs -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h5>Liste des Utilisateurs</h5>
+                    <div id="loading-indicator" style="display: none;">
+                        <div class="spinner-border spinner-border-sm text-primary ms-2" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body-modern">
+                    <div id="error-message" class="alert alert-warning" style="display: none;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <span id="error-text"></span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="modern-table" id="table-utilisateurs">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Nom</th>
+                                    <th>Post-nom</th>
+                                    <th>Prénom</th>
+                                    <th>Sexe</th>
+                                    <th>Date Naissance</th>
+                                    <th>Téléphone</th>
+                                    <th>Login</th>
+                                    <th>Rôle</th>
+                                    <th>Site</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="12" class="text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Chargement...</span>
+                                        </div>
+                                        <p class="mt-3 text-muted">Chargement des utilisateurs...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Utilisateur -->
+    <div class="modal fade" id="modalUtilisateur" tabindex="-1" aria-labelledby="modalUtilisateurLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalUtilisateurLabel">Ajouter un utilisateur</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-utilisateur">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="nom" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="postnom" class="form-label">Post-nom</label>
+                                    <input type="text" class="form-control" id="postnom">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="prenom" class="form-label">Prénom <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="prenom" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="sexe" class="form-label">Sexe <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="sexe" required>
+                                        <option value="">Sélectionner...</option>
+                                        <option value="M">Masculin</option>
+                                        <option value="F">Féminin</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="dateNaissance" class="form-label">Date de naissance</label>
+                                    <input type="date" class="form-control" id="dateNaissance">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="numeroTelephone" class="form-label">Téléphone</label>
+                                    <input type="tel" class="form-control" id="numeroTelephone">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="login" class="form-label">Login <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="login" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="motDePasse" class="form-label">Mot de passe <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control" id="motDePasse" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="confirmationMotDePasse" class="form-label">Confirmer le mot de passe <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control" id="confirmationMotDePasse" required>
+                                    <div class="text-danger" id="passwordMatch" style="display: none;">Les mots de passe ne correspondent pas</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="province" class="form-label">Province</label>
+                                    <input type="text" class="form-control" id="province">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="ville" class="form-label">Ville</label>
+                                    <input type="text" class="form-control" id="ville">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="commune" class="form-label">Commune</label>
+                                    <input type="text" class="form-control" id="commune">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label for="quartier" class="form-label">Quartier</label>
+                                    <input type="text" class="form-control" id="quartier">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="avenue" class="form-label">Avenue</label>
+                                    <input type="text" class="form-control" id="avenue">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="numero" class="form-label">Numéro</label>
+                                    <input type="text" class="form-control" id="numero">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="statut" class="form-label">Statut</label>
+                                    <select class="form-control" id="statut">
+                                        <option value="Actif">Actif</option>
+                                        <option value="Inactif">Inactif</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="idRole" class="form-label">Rôle <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="idRole" required>
+                                        <option value="" disabled selected>Chargement...</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="idSite" class="form-label">Site <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="idSite" required>
+                                        <option value="" disabled selected>Chargement...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Photo</label>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-outline-primary" id="capturePhotoBtn">
+                                            <i class="fas fa-camera me-2"></i>Prendre une photo
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" id="uploadPhotoBtn">
+                                            <i class="fas fa-upload me-2"></i>Charger un fichier
+                                        </button>
+                                        <input type="file" id="photoFile" accept="image/*" style="display: none;">
+                                    </div>
+                                    <div id="photoPreview" class="mt-3 text-center">
+                                        <div class="text-muted">
+                                            <i class="fas fa-user fa-3x"></i>
+                                            <p class="mt-2">Aperçu de la photo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" form="form-utilisateur" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Webcam -->
+    <div class="modal fade" id="webcamModal" tabindex="-1" aria-labelledby="webcamModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="webcamModalLabel">Prendre une photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <video id="webcam" autoplay style="width: 100%; max-width: 500px;"></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div class="mt-3">
+                        <button type="button" class="btn btn-primary" id="captureBtn">Capturer</button>
+                        <button type="button" class="btn btn-warning" id="retakeBtn" style="display: none;">Reprendre</button>
+                        <button type="button" class="btn btn-success" id="usePhotoBtn" style="display: none;">Utiliser cette photo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/logout-handler.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script src="../js/utilisateur.js"></script>
+    
+    <script>
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            // Avatar avec initiales
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            
+            // Marquer le menu actif
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

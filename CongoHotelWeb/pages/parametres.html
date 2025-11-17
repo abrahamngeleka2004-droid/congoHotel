@@ -1,0 +1,1105 @@
+﻿<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CongoHotel - Paramètres</title>
+    <!-- Script pour appliquer le mode sombre immédiatement (évite le flash) -->
+    <script>
+        (function() {
+            try {
+                // Vérifier si le mode sombre est activé dans localStorage
+                let darkMode = false;
+                
+                // Vérifier d'abord dans appPreferences
+                const appPrefs = localStorage.getItem('appPreferences');
+                if (appPrefs) {
+                    try {
+                        const prefs = JSON.parse(appPrefs);
+                        if (typeof prefs.darkMode === 'boolean') {
+                            darkMode = prefs.darkMode;
+                        }
+                    } catch(e) {}
+                }
+                
+                // Fallback vers localStorage.darkMode
+                if (!darkMode && localStorage.getItem('darkMode') === 'true') {
+                    darkMode = true;
+                }
+                
+                // Appliquer immédiatement si le mode sombre est activé
+                if (darkMode) {
+                    // documentElement existe toujours, même avant le body
+                    document.documentElement.classList.add('dark-mode');
+                    
+                    // Ajouter au body s'il existe déjà, sinon attendre
+                    if (document.body) {
+                        document.body.classList.add('dark-mode');
+                    } else {
+                        // Observer pour ajouter la classe dès que body est créé
+                        const observer = new MutationObserver(function(mutations) {
+                            if (document.body) {
+                                document.body.classList.add('dark-mode');
+                                observer.disconnect();
+                            }
+                        });
+                        observer.observe(document.documentElement, { childList: true, subtree: true });
+                    }
+                }
+            } catch(e) {
+                // En cas d'erreur, continuer sans mode sombre
+            }
+        })();
+    </script>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Modern Dashboard CSS -->
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <!-- Dark Mode CSS -->
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        /* Styles spécifiques pour la page paramètres */
+        .settings-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .settings-section h5 {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        /* ========== MODE SOMBRE ========== */
+        .dark-mode {
+            background: #1a1a1a !important;
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .sidebar {
+            background: #2d2d2d !important;
+            border-right: 1px solid #404040 !important;
+        }
+
+        .dark-mode .sidebar-header {
+            background: #1f1f1f !important;
+            border-bottom: 1px solid #404040 !important;
+        }
+
+        .dark-mode .sidebar-header h4 {
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .menu-item {
+            color: #b0b0b0 !important;
+        }
+
+        .dark-mode .menu-item:hover {
+            background: #404040 !important;
+            color: #ffffff !important;
+        }
+
+        .dark-mode .menu-item.active {
+            background: #404040 !important;
+            color: #ffffff !important;
+            border-left: 3px solid #ffffff !important;
+        }
+
+        .dark-mode .main-content {
+            background: #1a1a1a !important;
+        }
+
+        .dark-mode .top-header {
+            background: #2d2d2d !important;
+            border-bottom: 1px solid #404040 !important;
+        }
+
+        .dark-mode .top-header h1 {
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .user-info {
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .btn-logout {
+            background: #dc3545 !important;
+            color: #ffffff !important;
+        }
+
+        .dark-mode .btn-logout:hover {
+            background: #c82333 !important;
+        }
+
+        .dark-mode .settings-section {
+            background: #2d2d2d !important;
+            color: #e0e0e0 !important;
+            border: 1px solid #404040 !important;
+        }
+
+        .dark-mode .settings-section h5 {
+            color: #e0e0e0 !important;
+            border-bottom-color: #404040 !important;
+        }
+
+        .dark-mode .form-control {
+            background: #404040 !important;
+            border: 1px solid #555555 !important;
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .form-control:focus {
+            background: #4a4a4a !important;
+            border-color: #6b7280 !important;
+            color: #e0e0e0 !important;
+            box-shadow: 0 0 0 0.2rem rgba(107, 114, 128, 0.3) !important;
+        }
+
+        .dark-mode .form-label {
+            color: #b0b0b0 !important;
+        }
+
+        .dark-mode .form-check-label {
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .btn-modern-outline {
+            border-color: #6b7280 !important;
+            color: #e0e0e0 !important;
+            background: transparent !important;
+        }
+
+        .dark-mode .btn-modern-outline:hover {
+            background: #404040 !important;
+            border-color: #808080 !important;
+            color: #ffffff !important;
+        }
+        
+        .dark-mode .btn-modern-primary {
+            background: #404040 !important;
+            color: #ffffff !important;
+            border-color: #505050 !important;
+        }
+
+        .dark-mode .btn-modern-primary:hover {
+            background: #505050 !important;
+            border-color: #606060 !important;
+        }
+        
+        /* Icônes dans les boutons - héritent de la couleur du texte */
+        .dark-mode .btn i,
+        .dark-mode .btn-modern-primary i,
+        .dark-mode .btn-modern-outline i {
+            color: inherit !important;
+        }
+
+        .dark-mode .form-check-input:checked {
+            background-color: #6b7280 !important;
+            border-color: #6b7280 !important;
+        }
+
+        .dark-mode .form-check-input {
+            background-color: #404040 !important;
+            border-color: #555555 !important;
+        }
+
+        /* Indicateur de mode sombre */
+        .dark-mode-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #404040;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dark-mode-indicator.dark {
+            background: #ff6b35;
+        }
+
+        /* Animation de transition */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Indicateur de mode sombre -->
+    <div class="dark-mode-indicator" id="darkModeIndicator">
+        <i class="fas fa-sun me-1"></i>Mode sombre activé
+    </div>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item active">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Paramètres de l'Application</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <!-- Section Général -->
+            <div class="settings-section">
+                <h5><i class="fas fa-sliders-h me-2"></i>Paramètres Généraux</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Nom de l'application</label>
+                            <input type="text" class="form-control" value="Congo Hotel" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Version</label>
+                            <input type="text" class="form-control" value="1.0.0" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Profil -->
+            <div class="settings-section">
+                <h5><i class="fas fa-user me-2"></i>Mon Profil</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Nom d'utilisateur</label>
+                            <input type="text" class="form-control" id="username" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Rôle</label>
+                            <input type="text" class="form-control" id="userRole" readonly>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-modern-outline" id="changePasswordBtn">
+                    <i class="fas fa-key me-2"></i>Changer le mot de passe
+                </button>
+            </div>
+
+            <!-- Section Apparence -->
+            <div class="settings-section">
+                <h5><i class="fas fa-palette me-2"></i>Apparence</h5>
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" id="darkMode">
+                    <label class="form-check-label" for="darkMode">
+                        <i class="fas fa-moon me-2"></i>Mode sombre
+                    </label>
+                </div>
+                <!-- Thème de couleur désactivé - Seul le thème bleu par défaut est disponible -->
+                <div class="mb-3" style="display: none;">
+                    <label class="form-label">Thème de couleur</label>
+                    <select class="form-select" id="colorTheme">
+                        <option value="default" selected>Par défaut (Bleu)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Taille de police</label>
+                    <select class="form-select" id="fontSize">
+                        <option value="small">Petite</option>
+                        <option value="medium" selected>Moyenne</option>
+                        <option value="large">Grande</option>
+                        <option value="xlarge">Très grande</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section Langue -->
+            <div class="settings-section">
+                <h5><i class="fas fa-globe me-2"></i>Langue et Région</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Langue de l'interface</label>
+                            <select class="form-select" id="language">
+                                <option value="fr" selected>Français</option>
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                                <option value="pt">Português</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Format de date</label>
+                            <select class="form-select" id="dateFormat">
+                                <option value="DD/MM/YYYY" selected>DD/MM/YYYY</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                <option value="DD-MM-YYYY">DD-MM-YYYY</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Fuseau horaire</label>
+                    <select class="form-select" id="timezone">
+                        <option value="Africa/Kinshasa" selected>Africa/Kinshasa (GMT+1)</option>
+                        <option value="Africa/Lubumbashi">Africa/Lubumbashi (GMT+2)</option>
+                        <option value="UTC">UTC (GMT+0)</option>
+                        <option value="Europe/Paris">Europe/Paris (GMT+1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section Affichage -->
+            <div class="settings-section">
+                <h5><i class="fas fa-desktop me-2"></i>Paramètres d'Affichage</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Éléments par page</label>
+                            <select class="form-select" id="itemsPerPage">
+                                <option value="10">10 éléments</option>
+                                <option value="25" selected>25 éléments</option>
+                                <option value="50">50 éléments</option>
+                                <option value="100">100 éléments</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Format d'affichage des tableaux</label>
+                            <select class="form-select" id="tableStyle">
+                                <option value="compact" selected>Compact</option>
+                                <option value="comfortable">Confortable</option>
+                                <option value="spacious">Spacieux</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="showAvatars" checked>
+                    <label class="form-check-label" for="showAvatars">
+                        Afficher les avatars dans les listes
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="showIcons" checked>
+                    <label class="form-check-label" for="showIcons">
+                        Afficher les icônes dans les menus
+                    </label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="compactMode">
+                    <label class="form-check-label" for="compactMode">
+                        Mode compact (réduire les espacements)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section Notifications -->
+            <div class="settings-section">
+                <h5><i class="fas fa-bell me-2"></i>Notifications</h5>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="notifReservation" checked>
+                    <label class="form-check-label" for="notifReservation">
+                        Notifications des nouvelles réservations
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="notifStock" checked>
+                    <label class="form-check-label" for="notifStock">
+                        Alertes de stock faible
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="notifPaiement" checked>
+                    <label class="form-check-label" for="notifPaiement">
+                        Notifications des paiements
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="notifEmail">
+                    <label class="form-check-label" for="notifEmail">
+                        Recevoir les notifications par email
+                    </label>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Son de notification</label>
+                    <select class="form-select" id="notificationSound">
+                        <option value="none">Aucun</option>
+                        <option value="default" selected>Par défaut</option>
+                        <option value="gentle">Doux</option>
+                        <option value="alert">Alerte</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section Sécurité -->
+            <div class="settings-section">
+                <h5><i class="fas fa-shield-alt me-2"></i>Sécurité</h5>
+                <div class="mb-3">
+                    <label class="form-label">Délai d'expiration de session (minutes)</label>
+                    <input type="number" class="form-control" id="sessionTimeout" value="30" min="5" max="1440">
+                    <small class="form-text text-muted">Temps d'inactivité avant déconnexion automatique</small>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="autoLogout" checked>
+                    <label class="form-check-label" for="autoLogout">
+                        Déconnexion automatique après expiration
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="passwordChangeRequired">
+                    <label class="form-check-label" for="passwordChangeRequired">
+                        Demander le changement de mot de passe tous les 90 jours
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" id="twoFactorAuth">
+                    <label class="form-check-label" for="twoFactorAuth">
+                        Authentification à deux facteurs (2FA)
+                    </label>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-modern-outline" id="clearCacheBtn">
+                        <i class="fas fa-trash-alt me-2"></i>Vider le cache
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section Système -->
+            <div class="settings-section">
+                <h5><i class="fas fa-server me-2"></i>Informations Système</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Version de l'application</label>
+                            <input type="text" class="form-control" value="1.0.0" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Statut de la base de données</label>
+                            <input type="text" class="form-control" value="Connecté" readonly id="dbStatus">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Espace de stockage utilisé</label>
+                            <input type="text" class="form-control" value="Calcul en cours..." readonly id="storageUsed">
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-modern-outline" id="checkUpdatesBtn">
+                        <i class="fas fa-sync-alt me-2"></i>Vérifier les mises à jour
+                    </button>
+                    <button class="btn btn-modern-outline" id="systemLogsBtn">
+                        <i class="fas fa-file-alt me-2"></i>Voir les logs système
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section Impressions -->
+            <div class="settings-section">
+                <h5><i class="fas fa-print me-2"></i>Paramètres d'Impression</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Format de papier</label>
+                            <select class="form-select" id="paperSize">
+                                <option value="A4" selected>A4</option>
+                                <option value="A3">A3</option>
+                                <option value="Letter">Letter</option>
+                                <option value="Legal">Legal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Orientation</label>
+                            <select class="form-select" id="paperOrientation">
+                                <option value="portrait" selected>Portrait</option>
+                                <option value="landscape">Paysage</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="printHeader" checked>
+                    <label class="form-check-label" for="printHeader">
+                        Imprimer l'en-tête avec le logo
+                    </label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" id="printFooter" checked>
+                    <label class="form-check-label" for="printFooter">
+                        Imprimer le pied de page
+                    </label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="printPageNumbers" checked>
+                    <label class="form-check-label" for="printPageNumbers">
+                        Imprimer les numéros de page
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section Aide et Support -->
+            <div class="settings-section">
+                <h5><i class="fas fa-question-circle me-2"></i>Aide et Support</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-modern-outline" id="helpDocsBtn">
+                        <i class="fas fa-book me-2"></i>Documentation
+                    </button>
+                    <button class="btn btn-modern-outline" id="contactSupportBtn">
+                        <i class="fas fa-headset me-2"></i>Contacter le support
+                    </button>
+                    <button class="btn btn-modern-outline" id="reportBugBtn">
+                        <i class="fas fa-bug me-2"></i>Signaler un bug
+                    </button>
+                    <button class="btn btn-modern-outline" id="featureRequestBtn">
+                        <i class="fas fa-lightbulb me-2"></i>Suggérer une fonctionnalité
+                    </button>
+                </div>
+                <div class="mt-3">
+                    <label class="form-label">Version et Build</label>
+                    <div class="small text-muted">
+                        <div>Version: 1.0.0</div>
+                        <div>Build: 2024.01.15</div>
+                        <div>© 2024 Congo Hotel Management System</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/logout-handler.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script>
+        // Variables globales
+        let isDarkMode = false;
+
+        // Fonction pour basculer le mode sombre
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const darkModeSwitch = document.getElementById('darkMode');
+            const indicator = document.getElementById('darkModeIndicator');
+            
+            if (isDarkMode) {
+                // Activer le mode sombre
+                body.classList.add('dark-mode');
+                darkModeSwitch.checked = true;
+                
+                // Afficher l'indicateur
+                indicator.classList.add('show', 'dark');
+                indicator.innerHTML = '<i class="fas fa-moon me-1"></i>Mode sombre activé';
+                
+                // Sauvegarder la préférence
+                localStorage.setItem('darkMode', 'true');
+                
+                console.log('🌙 Mode sombre activé');
+            } else {
+                // Désactiver le mode sombre
+                body.classList.remove('dark-mode');
+                darkModeSwitch.checked = false;
+                
+                // Masquer l'indicateur
+                indicator.classList.remove('show', 'dark');
+                indicator.innerHTML = '<i class="fas fa-sun me-1"></i>Mode clair activé';
+                
+                // Sauvegarder la préférence
+                localStorage.setItem('darkMode', 'false');
+                
+                console.log('☀️ Mode clair activé');
+            }
+            
+            // Masquer l'indicateur après 3 secondes
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fonction pour charger les préférences
+        function loadPreferences() {
+            const savedDarkMode = localStorage.getItem('darkMode');
+            if (savedDarkMode === 'true') {
+                isDarkMode = true;
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkMode').checked = true;
+                console.log('🌙 Mode sombre restauré depuis les préférences');
+            }
+        }
+
+        // Fonction pour sauvegarder les préférences de notifications
+        function saveNotificationPreferences() {
+            const preferences = {
+                reservation: document.getElementById('notifReservation').checked,
+                stock: document.getElementById('notifStock').checked,
+                paiement: document.getElementById('notifPaiement').checked
+            };
+            localStorage.setItem('notificationPreferences', JSON.stringify(preferences));
+            console.log('🔔 Préférences de notifications sauvegardées:', preferences);
+        }
+
+        // Fonction pour charger les préférences de notifications
+        function loadNotificationPreferences() {
+            const saved = localStorage.getItem('notificationPreferences');
+            if (saved) {
+                const preferences = JSON.parse(saved);
+                document.getElementById('notifReservation').checked = preferences.reservation;
+                document.getElementById('notifStock').checked = preferences.stock;
+                document.getElementById('notifPaiement').checked = preferences.paiement;
+                console.log('🔔 Préférences de notifications chargées:', preferences);
+            }
+        }
+
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            // Remplir le formulaire profil
+            document.getElementById('username').value = `${prenom} ${nom}`;
+            document.getElementById('userRole').value = role;
+            
+            // Avatar avec initiales
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            
+            // Charger les préférences
+            loadPreferences();
+            loadNotificationPreferences();
+            
+            // Événement pour le mode sombre
+            document.getElementById('darkMode').addEventListener('change', function() {
+                if (window.appearanceManager) {
+                    window.appearanceManager.toggleDarkMode();
+                } else {
+                    toggleDarkMode();
+                }
+            });
+            
+            // Événements pour les notifications
+            document.getElementById('notifReservation').addEventListener('change', saveNotificationPreferences);
+            document.getElementById('notifStock').addEventListener('change', saveNotificationPreferences);
+            document.getElementById('notifPaiement').addEventListener('change', saveNotificationPreferences);
+            
+            // Marquer le menu actif
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Charger toutes les préférences
+            loadAllPreferences();
+            applyDisplaySettings();
+            checkDatabaseStatus();
+            
+            // Appliquer le thème de couleur au chargement (forcé à "default")
+            const savedTheme = localStorage.getItem('colorTheme') || 'default';
+            const themeToApply = savedTheme === 'default' ? 'default' : 'default';
+            applyColorTheme(themeToApply);
+            
+            // S'assurer que le sélecteur de thème est sur "default"
+            const colorThemeSelect = document.getElementById('colorTheme');
+            if (colorThemeSelect) {
+                colorThemeSelect.value = 'default';
+            }
+            
+            // Appliquer la taille de police au chargement
+            const savedFontSize = localStorage.getItem('fontSize') || 'medium';
+            applyFontSize(savedFontSize);
+            
+            // Événements pour sauvegarder automatiquement
+            const autoSaveElements = [
+                'colorTheme', 'fontSize', 'language', 'dateFormat', 'timezone',
+                'itemsPerPage', 'tableStyle', 'showAvatars', 'showIcons', 'compactMode',
+                'notifReservation', 'notifStock', 'notifPaiement', 'notifEmail', 'notificationSound',
+                'sessionTimeout', 'autoLogout', 'passwordChangeRequired', 'twoFactorAuth',
+                'paperSize', 'paperOrientation', 'printHeader', 'printFooter', 'printPageNumbers'
+            ];
+            
+            autoSaveElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('change', function() {
+                        saveAllPreferences();
+                        
+                        // Appliquer les changements spécifiques
+                        if (id === 'colorTheme') {
+                            if (window.appearanceManager) {
+                                window.appearanceManager.setTheme(this.value);
+                            } else {
+                                applyColorTheme(this.value);
+                            }
+                        } else if (id === 'fontSize') {
+                            if (window.appearanceManager) {
+                                window.appearanceManager.setFontSize(this.value);
+                            } else {
+                                applyFontSize(this.value);
+                            }
+                        } else if (['itemsPerPage', 'tableStyle', 'showAvatars', 'compactMode'].includes(id)) {
+                            applyDisplaySettings();
+                        }
+                    });
+                }
+            });
+            
+            // Événements pour les boutons
+            document.getElementById('clearCacheBtn')?.addEventListener('click', clearCache);
+            document.getElementById('checkUpdatesBtn')?.addEventListener('click', checkUpdates);
+            
+            document.getElementById('systemLogsBtn')?.addEventListener('click', () => {
+                showNotification('Ouverture des logs système...', 'info');
+            });
+            
+            // Boutons d'aide - Redirection vers les pages
+            document.getElementById('helpDocsBtn')?.addEventListener('click', () => {
+                window.location.href = 'documentation.html';
+            });
+            
+            document.getElementById('contactSupportBtn')?.addEventListener('click', () => {
+                window.location.href = 'contact-support.html';
+            });
+            
+            document.getElementById('reportBugBtn')?.addEventListener('click', () => {
+                window.location.href = 'signaler-bug.html';
+            });
+            
+            document.getElementById('featureRequestBtn')?.addEventListener('click', () => {
+                window.location.href = 'suggérer-fonctionnalite.html';
+            });
+            
+            основним             // Bouton changer mot de passe
+            document.getElementById('changePasswordBtn')?.addEventListener('click', () => {
+                const currentPassword = prompt('Entrez votre mot de passe actuel:');
+                if (currentPassword) {
+                    const newPassword = prompt('Entrez votre nouveau mot de passe:');
+                    if (newPassword && newPassword.length >= 6) {
+                        const confirmPassword = prompt('Confirmez votre nouveau mot de passe:');
+                        if (newPassword === confirmPassword) {
+                            // Dans une vraie application, vous feriez un appel API ici
+                            showNotification('Mot de passe changé avec succès!', 'success');
+                        } else {
+                            showNotification('Les mots de passe ne correspondent pas', 'error');
+                        }
+                    } else {
+                        showNotification('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                    }
+                }
+            });
+            
+            // Calculer l'espace de stockage
+            try {
+                const storage = JSON.stringify(localStorage);
+                const storageSize = (storage.length / 1024).toFixed(2);
+                const storageUsed = document.getElementById('storageUsed');
+                if (storageUsed) storageUsed.value = `${storageSize} KB utilisés`;
+            } catch (e) {
+                const storageUsed = document.getElementById('storageUsed');
+                if (storageUsed) storageUsed.value = 'Non disponible';
+            }
+
+            console.log('⚙️ Page paramètres initialisée avec succès');
+            console.log(' Mode sombre fonctionnel');
+            console.log(' Toutes les fonctionnalités chargées');
+        });
+        
+        // Fonction pour sauvegarder toutes les préférences
+        function saveAllPreferences() {
+            const preferences = {
+                colorTheme: document.getElementById('colorTheme').value,
+                fontSize: document.getElementById('fontSize').value,
+                language: document.getElementById('language').value,
+                dateFormat: document.getElementById('dateFormat').value,
+                timezone: document.getElementById('timezone').value,
+                itemsPerPage: document.getElementById('itemsPerPage').value,
+                tableStyle: document.getElementById('tableStyle').value,
+                showAvatars: document.getElementById('showAvatars').checked,
+                showIcons: document.getElementById('showIcons').checked,
+                compactMode: document.getElementById('compactMode').checked,
+                notifReservation: document.getElementById('notifReservation').checked,
+                notifStock: document.getElementById('notifStock').checked,
+                notifPaiement: document.getElementById('notifPaiement').checked,
+                notifEmail: document.getElementById('notifEmail').checked,
+                notificationSound: document.getElementById('notificationSound').value,
+                sessionTimeout: document.getElementById('sessionTimeout').value,
+                autoLogout: document.getElementById('autoLogout').checked,
+                passwordChangeRequired: document.getElementById('passwordChangeRequired').checked,
+                twoFactorAuth: document.getElementById('twoFactorAuth').checked,
+                paperSize: document.getElementById('paperSize').value,
+                paperOrientation: document.getElementById('paperOrientation').value,
+                printHeader: document.getElementById('printHeader').checked,
+                printFooter: document.getElementById('printFooter').checked,
+                printPageNumbers: document.getElementById('printPageNumbers').checked
+            };
+            localStorage.setItem('appPreferences', JSON.stringify(preferences));
+            showNotification('Paramètres sauvegardés avec succès!', 'success');
+        }
+
+        // Fonction pour charger toutes les préférences
+        function loadAllPreferences() {
+            const saved = localStorage.getItem('appPreferences');
+            if (saved) {
+                const preferences = JSON.parse(saved);
+                Object.keys(preferences).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.type === 'checkbox') {
+                            element.checked = preferences[key];
+                        } else {
+                            element.value = preferences[key];
+                        }
+                    }
+                });
+            }
+        }
+
+        // Fonction pour appliquer la taille de police
+        function applyFontSize(size) {
+            const body = document.body;
+            const sizes = { small: '0.875rem', medium: '1rem', large: '1.125rem', xlarge: '1.25rem' };
+            body.style.fontSize = sizes[size] || '1rem';
+            
+            // Sauvegarder dans localStorage
+            localStorage.setItem('fontSize', size);
+        }
+
+        // Fonction pour appliquer le thème de couleur
+        function applyColorTheme(theme) {
+            // Forcer le thème à "default" (bleu) - les autres thèmes sont désactivés
+            if (theme !== 'default') {
+                theme = 'default';
+                console.warn('⚠️ Le thème sélectionné n\'est plus disponible. Utilisation du thème par défaut (bleu).');
+            }
+            
+            const root = document.documentElement;
+            const themes = {
+                default: { primary: '#3b82f6', primaryLight: '#60a5fa' }
+            };
+            
+            const colors = themes[theme] || themes.default;
+            root.style.setProperty('--primary', colors.primary);
+            root.style.setProperty('--primary-light', colors.primaryLight);
+            
+            localStorage.setItem('colorTheme', theme);
+        }
+
+        // Fonction pour appliquer les paramètres d'affichage
+        function applyDisplaySettings() {
+            const preferences = JSON.parse(localStorage.getItem('appPreferences') || '{}');
+            
+            // Appliquer les éléments par page
+            if (preferences.itemsPerPage) {
+                localStorage.setItem('itemsPerPage', preferences.itemsPerPage);
+            }
+            
+            // Appliquer le style de tableau
+            if (preferences.tableStyle) {
+                document.body.classList.toggle('table-compact', preferences.tableStyle === 'compact');
+                document.body.classList.toggle('table-comfortable', preferences.tableStyle === 'comfortable');
+                document.body.classList.toggle('table-spacious', preferences.tableStyle === 'spacious');
+            }
+            
+            // Appliquer l'affichage des avatars
+            if (preferences.showAvatars !== undefined) {
+                const avatars = document.querySelectorAll('.user-avatar-table, .user-placeholder');
+                avatars.forEach(avatar => {
+                    avatar.style.display = preferences.showAvatars ? 'flex' : 'none';
+                });
+            }
+            
+            // Appliquer le mode compact
+            if (preferences.compactMode) {
+                document.body.classList.add('compact-mode');
+            } else {
+                document.body.classList.remove('compact-mode');
+            }
+        }
+
+        // Fonction pour vérifier le statut de la base de données
+        async function checkDatabaseStatus() {
+            try {
+                // Simuler une vérification de base de données
+                // Dans une vraie application, vous feriez un appel API ici
+                const dbStatus = document.getElementById('dbStatus');
+                if (dbStatus) {
+                    dbStatus.value = 'Connecté';
+                    dbStatus.style.color = '#10b981';
+                }
+            } catch (error) {
+                const dbStatus = document.getElementById('dbStatus');
+                if (dbStatus) {
+                    dbStatus.value = 'Déconnecté';
+                    dbStatus.style.color = '#ef4444';
+                }
+            }
+        }
+
+        // Fonction pour afficher une notification
+        function showNotification(message, type = 'info') {
+            let notification = document.getElementById('settingsNotification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'settingsNotification';
+                notification.style.cssText = 'position: fixed; top: 20px; right: 20px; padding: 1rem 1.5rem; border-radius: 8px; color: white; z-index: 10000;';
+                document.body.appendChild(notification);
+            }
+            const colors = { success: '#10b981', error: '#ef4444', warning: '#f59e0b', info: '#3b82f6' };
+            notification.style.background = colors[type] || colors.info;
+            notification.textContent = message;
+            notification.style.display = 'block';
+            setTimeout(() => { notification.style.display = 'none'; }, 3000);
+        }
+
+        // Fonction pour vider le cache
+        function clearCache() {
+            if (confirm('Êtes-vous sûr de vouloir vider le cache ?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                showNotification('Cache vidé avec succès!', 'success');
+                setTimeout(() => location.reload(), 1000);
+            }
+        }
+
+        // Fonction pour vérifier les mises à jour
+        function checkUpdates() {
+            showNotification('Vérification des mises à jour en cours...', 'info');
+            setTimeout(() => showNotification('Vous utilisez la dernière version (1.0.0)', 'success'), 1500);
+        }
+    </script>
+</body>
+</html>

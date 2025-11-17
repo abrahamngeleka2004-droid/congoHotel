@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>CongoHotel - Signaler un Bug</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        .bug-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .bug-info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .bug-info-box i {
+            color: #856404;
+        }
+        
+        .dark-mode .bug-section {
+            background: #2d2d2d !important;
+            border: 1px solid #404040 !important;
+        }
+        
+        .dark-mode .bug-info-box {
+            background: #3a3a3a !important;
+            border-left-color: #6b7280 !important;
+            color: #e0e0e0 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1><i class="fas fa-bug me-2"></i>Signaler un Bug</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="bug-section">
+                        <div class="bug-info-box">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Conseil :</strong> Pour nous aider à résoudre le problème rapidement, veuillez fournir le maximum de détails : page concernée, étapes pour reproduire le bug, message d'erreur, etc.
+                        </div>
+                        
+                        <form id="bugForm">
+                            <div class="mb-3">
+                                <label class="form-label">Titre du bug <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="bugTitle" required placeholder="Ex: Le bouton 'Enregistrer' ne fonctionne pas sur la page Réservations">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Type de bug <span class="text-danger">*</span></label>
+                                <select class="form-select" id="bugType" required>
+                                    <option value="">Sélectionner un type</option>
+                                    <option value="critical">Critique - Application bloquée</option>
+                                    <option value="major">Majeur - Fonctionnalité importante non fonctionnelle</option>
+                                    <option value="minor">Mineur - Problème visuel ou mineur</option>
+                                    <option value="ui">Interface utilisateur</option>
+                                    <option value="performance">Performance</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Page concernée <span class="text-danger">*</span></label>
+                                <select class="form-select" id="bugPage" required>
+                                    <option value="">Sélectionner une page</option>
+                                    <option value="dashboard">Dashboard</option>
+                                    <option value="clients">Clients</option>
+                                    <option value="reservations">Réservations</option>
+                                    <option value="chambres">Catalogues</option>
+                                    <option value="paiements">Facturation</option>
+                                    <option value="rapports">Rapports</option>
+                                    <option value="parametres">Paramètres</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Description détaillée <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="bugDescription" rows="6" required placeholder="Décrivez le bug en détail... Que s'est-il passé ? Que devait-il se passer ?"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Étapes pour reproduire <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="bugSteps" rows="4" required placeholder="1. Aller sur la page...&#10;2. Cliquer sur...&#10;3. Le problème apparaît..."></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Message d'erreur (si disponible)</label>
+                                <textarea class="form-control" id="bugError" rows="3" placeholder="Copiez-collez le message d'erreur exact ici"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Navigateur et version</label>
+                                <input type="text" class="form-control" id="bugBrowser" placeholder="Ex: Chrome 120, Firefox 121, Safari 17">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Système d'exploitation</label>
+                                <input type="text" class="form-control" id="bugOS" placeholder="Ex: Windows 11, macOS 14, Linux Ubuntu">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Captures d'écran (recommandé)</label>
+                                <input type="file" class="form-control" id="bugScreenshots" multiple accept="image/*">
+                                <small class="text-muted">Ajoutez des captures d'écran pour illustrer le problème (max 5MB par image)</small>
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Envoyer le rapport
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    <i class="fas fa-redo me-2"></i>Réinitialiser
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="bug-section">
+                        <h5 class="mb-3">Mes rapports de bugs</h5>
+                        <div id="myBugsList">
+                            <p class="text-muted">Aucun rapport envoyé</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script>
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Charger mes bugs
+        function loadMyBugs() {
+            const bugs = JSON.parse(localStorage.getItem('bugReports') || '[]');
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const userId = user.idUtilisateur || user.IdUtilisateur || '';
+            
+            const myBugs = bugs.filter(bug => bug.userId === userId).slice(0, 5);
+            const bugsList = document.getElementById('myBugsList');
+            
+            if (myBugs.length === 0) {
+                bugsList.innerHTML = '<p class="text-muted">Aucun rapport envoyé</p>';
+                return;
+            }
+            
+            bugsList.innerHTML = myBugs.map(bug => `
+                <div class="mb-3 p-3 border rounded">
+                    <strong>${bug.title}</strong>
+                    <br><small class="text-muted">${new Date(bug.date).toLocaleDateString('fr-FR')}</small>
+                    <br><span class="badge bg-${bug.type === 'critical' ? 'danger' : bug.type === 'major' ? 'warning' : 'info'}">${bug.type}</span>
+                </div>
+            `).join('');
+        }
+
+        // Soumission du formulaire
+        document.getElementById('bugForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const bugData = {
+                id: Date.now(),
+                userId: user.idUtilisateur || user.IdUtilisateur || '',
+                title: document.getElementById('bugTitle').value,
+                type: document.getElementById('bugType').value,
+                page: document.getElementById('bugPage').value,
+                description: document.getElementById('bugDescription').value,
+                steps: document.getElementById('bugSteps').value,
+                error: document.getElementById('bugError').value,
+                browser: document.getElementById('bugBrowser').value || navigator.userAgent,
+                os: document.getElementById('bugOS').value || navigator.platform,
+                date: new Date().toISOString(),
+                status: 'ouvert'
+            };
+            
+            // Sauvegarder
+            const bugs = JSON.parse(localStorage.getItem('bugReports') || '[]');
+            bugs.push(bugData);
+            localStorage.setItem('bugReports', JSON.stringify(bugs));
+            
+            alert('Votre rapport de bug a été envoyé avec succès! Merci pour votre contribution.');
+            
+            // Réinitialiser et recharger la liste
+            this.reset();
+            loadMyBugs();
+        });
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            loadMyBugs();
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,184 @@
+/* ========================================================
+   AMÉLIORATIONS DES LISTES ET RÉDUCTION DES TAILLES
+   Design amélioré pour les tableaux et cartes
+======================================================== */
+
+/* Réduction des tailles des cartes statistiques */
+.stat-card {
+    padding: 1.25rem !important; /* Réduit de 1.75rem */
+}
+
+.stat-icon {
+    width: 48px !important; /* Réduit de 56px */
+    height: 48px !important;
+    font-size: 1.25rem !important; /* Réduit de 1.5rem */
+    margin-bottom: 0.75rem !important; /* Réduit de 1rem */
+}
+
+.stat-value {
+    font-size: 1.75rem !important; /* Réduit de 2.25rem */
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.8125rem !important; /* Réduit de 0.9375rem */
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.stat-trend {
+    font-size: 0.8125rem !important; /* Réduit de 0.9375rem */
+    margin-top: 0.375rem !important;
+}
+
+/* Réduction des tailles des cartes */
+.card-header-modern {
+    padding: 1.125rem !important; /* Réduit de 1.5rem */
+}
+
+.card-header-modern h5 {
+    font-size: 1.0625rem !important; /* Réduit de 1.25rem */
+    font-weight: 600 !important; /* Réduit de 700 */
+}
+
+.card-body-modern {
+    padding: 1.125rem !important; /* Réduit de 1.5rem */
+}
+
+/* Amélioration des tableaux - Design plus compact et moderne */
+.modern-table {
+    font-size: 0.875rem; /* Réduit la taille de base */
+}
+
+.modern-table thead th {
+    font-size: 0.8125rem !important; /* Réduit de 0.9375rem */
+    font-weight: 600 !important;
+    padding: 0.875rem 1rem !important; /* Réduit de 1rem 1.25rem */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    background: linear-gradient(135deg, #fafbff 0%, #f8fafc 100%);
+    border-bottom: 2px solid var(--secondary-lighter);
+    white-space: nowrap;
+}
+
+.modern-table tbody td {
+    padding: 0.875rem 1rem !important; /* Réduit de 1rem 1.25rem */
+    font-size: 0.875rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.modern-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+    background: #fafbff;
+    transform: scale(1.01); /* Légère élévation au survol */
+}
+
+/* Boutons d'action - Seulement icônes, plus compacts */
+.table-actions {
+    display: flex !important;
+    gap: 0.375rem !important; /* Réduit de 0.5rem */
+    justify-content: flex-end !important;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.table-actions .btn {
+    padding: 0.5rem !important; /* Taille uniforme pour carré */
+    font-size: 0.8125rem !important;
+    border-radius: 8px !important;
+    min-width: 36px !important; /* Réduit de 40px */
+    width: 36px !important;
+    height: 36px !important; /* Réduit de 40px */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1.5px solid !important;
+    transition: all 0.2s ease;
+}
+
+.table-actions .btn i {
+    font-size: 0.875rem !important;
+    margin: 0 !important;
+}
+
+.table-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+}
+
+.table-actions .btn:active {
+    transform: translateY(0);
+}
+
+/* Suppression de tout texte dans les boutons d'action */
+.table-actions .btn span:not(.fa):not(.fas):not(.far):not(.fab),
+.table-actions .btn:not(:has(i)) {
+    display: none !important;
+}
+
+/* Badges - Plus compacts */
+.badge {
+    font-size: 0.75rem !important;
+    padding: 0.375rem 0.625rem !important;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+/* Amélioration générale des listes */
+.list-group-item {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Réduction des titres de sections */
+.section-header h2 {
+    font-size: 1.375rem !important; /* Réduit */
+}
+
+/* Textes réduits dans les cartes hotel */
+.hotel-info h6 {
+    font-size: 0.9375rem !important; /* Réduit de 1rem */
+    margin-bottom: 0.125rem !important;
+}
+
+.hotel-rating {
+    font-size: 0.8125rem !important; /* Réduit de 0.875rem */
+}
+
+.hotel-avatar {
+    width: 44px !important; /* Réduit de 50px */
+    height: 44px !important;
+    font-size: 1.125rem !important; /* Réduit de 1.25rem */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stat-value {
+        font-size: 1.5rem !important;
+    }
+    
+    .modern-table {
+        font-size: 0.8125rem;
+    }
+    
+    .modern-table thead th,
+    .modern-table tbody td {
+        padding: 0.625rem 0.75rem !important;
+    }
+    
+    .table-actions .btn {
+        min-width: 32px !important;
+        width: 32px !important;
+        height: 32px !important;
+        padding: 0.375rem !important;
+    }
+}
+

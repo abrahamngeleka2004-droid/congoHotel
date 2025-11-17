@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Hôtelière - [PAGE_TITLE]</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+body {
+    background: linear-gradient(135deg, #f6f8fa 0%, #e9ecef 100%);
+    font-family: 'Poppins', 'Inter', sans-serif;
+    color: #232946;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+.sidebar, .list-group-item {
+    background: #1a1d2a !important;
+    color: #fff !important;
+    border: none;
+    box-shadow: 2px 0 12px rgba(44,62,80,0.04);
+}
+.list-group-item.active, .list-group-item:active {
+    background: linear-gradient(90deg, #6366f1 0%, #00b4d8 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px #6366f133;
+}
+.card, .modal-content {
+    border-radius: 18px;
+    box-shadow: 0 4px 32px rgba(44,62,80,0.10);
+    border: none;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(2px);
+}
+.btn-primary {
+    background: linear-gradient(90deg, #6366f1 0%, #00b4d8 100%);
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px #6366f133;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background: linear-gradient(90deg, #4f46e5 0%, #0096c7 100%);
+    box-shadow: 0 4px 16px #6366f144;
+}
+.btn-outline-primary, .btn-outline-danger, .btn-outline-secondary {
+    border-radius: 999px;
+    font-weight: 600;
+    transition: box-shadow 0.2s;
+}
+.btn-outline-primary:hover, .btn-outline-danger:hover, .btn-outline-secondary:hover {
+    box-shadow: 0 2px 8px #6366f133;
+}
+.table thead th {
+    background: #e9ecef;
+    color: #232946;
+    font-weight: 700;
+    border: none;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background: #f8f9fa;
+}
+input, select, textarea {
+    border-radius: 999px !important;
+    border: 1.5px solid #d1d5db !important;
+    font-size: 1rem;
+    padding-left: 18px !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 2px #6366f122;
+}
+h1, h2, h3, h4, h5 {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-weight: 700;
+    color: #232946;
+    letter-spacing: -1px;
+}
+.table-responsive {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 2px 12px #6366f122;
+}
+.card-header {
+    background: transparent;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+}
+.badge {
+    border-radius: 999px;
+    font-size: 0.95em;
+    padding: 0.5em 1.1em;
+    font-weight: 600;
+    box-shadow: 0 1px 4px #6366f122;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    background: #e9ecef;
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: #b0b8c1;
+    border-radius: 8px;
+}
+.search-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+/* Styles pour le layout principal */
+#wrapper {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar fixe */
+#sidebar-wrapper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 250px;
+    min-width: 250px;
+    max-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 #1a1d2a;
+    z-index: 1000;
+}
+
+#sidebar-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sidebar-wrapper::-webkit-scrollbar-track {
+    background: #1a1d2a;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+#sidebar-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6366f1 0%, #00b4d8 100%);
+    border-radius: 10px;
+    border: 2px solid #1a1d2a;
+    transition: all 0.3s ease;
+}
+
+#sidebar-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #0096c7 100%);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+#sidebar-wrapper::-webkit-scrollbar-corner {
+    background: #1a1d2a;
+}
+
+/* Animation pour la barre de défilement du sidebar */
+#sidebar-wrapper:hover::-webkit-scrollbar-thumb {
+    opacity: 1;
+}
+
+/* Responsive pour la barre de défilement du sidebar */
+@media (max-width: 768px) {
+    #sidebar-wrapper::-webkit-scrollbar {
+        width: 4px;
+    }
+}
+
+/* Assurer que le contenu du sidebar ne déborde pas */
+.list-group {
+    margin-bottom: 0;
+}
+
+.sidebar-heading {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1a1d2a;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Page content avec scroll indépendant */
+#page-content-wrapper {
+    margin-left: 250px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Zone de contenu scrollable */
+.content-scrollable {
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 #e9ecef;
+}
+
+.content-scrollable::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content-scrollable::-webkit-scrollbar-track {
+    background: #e9ecef;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+.content-scrollable::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6366f1 0%, #00b4d8 100%);
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.content-scrollable::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #0096c7 100%);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.content-scrollable::-webkit-scrollbar-corner {
+    background: #e9ecef;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    #sidebar-wrapper.show {
+        transform: translateX(0);
+    }
+    
+    #page-content-wrapper {
+        margin-left: 0;
+    }
+    
+    .content-scrollable::-webkit-scrollbar {
+        width: 6px;
+    }
+}
+
+/* Styles pour les boutons d'action dans le tableau */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.action-buttons .btn {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-buttons .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive pour les boutons d'action */
+@media (max-width: 1200px) {
+    .action-buttons {
+        gap: 6px;
+    }
+    
+    .action-buttons .btn {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        min-width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .action-buttons .btn {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        min-width: 28px;
+        height: 28px;
+    }
+}
+
+/* Styles pour le bouton d'export */
+.btn-outline-success {
+    border-color: #28a745;
+    color: #28a745;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.dropdown-menu {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s ease;
+    border-radius: 0;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+.dropdown-item i {
+    width: 16px;
+    text-align: center;
+}
+
+/* Responsive pour l'export */
+@media (max-width: 768px) {
+    .col-md-2 {
+        margin-top: 1rem;
+    }
+    
+    .dropdown-menu {
+        min-width: 200px;
+    }
+}
+
+/* Assurer que le texte des boutons reste sur une ligne */
+.search-card .btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+/* Ajustement spécifique pour le bouton "Ajouter Client" */
+.search-card .btn[data-bs-target="#modalClient"] {
+    min-width: 140px;
+    padding: 0.75rem 1.2rem;
+}
+
+/* Ajustement pour le bouton "Exporter" */
+#exportDropdown {
+    min-width: 120px;
+    padding: 0.75rem 1rem;
+}
+
+/* Styles pour la barre de recherche et filtres */
+.search-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.search-card .row {
+    align-items: end;
+}
+
+.search-card .form-group {
+    margin-bottom: 0;
+}
+
+.search-card .form-control,
+.search-card .form-select {
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.search-card .form-control:focus,
+.search-card .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    background: white;
+    transform: translateY(-1px);
+}
+
+.search-card .form-control:hover,
+.search-card .form-select:hover {
+    border-color: #6366f1;
+    background: white;
+}
+
+.search-card .btn {
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid;
+}
+
+.search-card .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.search-card .btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #00b4d8 100%);
+    border-color: transparent;
+    color: white;
+}
+
+.search-card .btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #0096c7 100%);
+}
+
+/* Espacement des colonnes */
+.search-card .col-md-2,
+.search-card .col-md-3 {
+    padding: 0 0.5rem;
+}
+
+/* Responsive design pour la barre de recherche */
+@media (max-width: 768px) {
+    .search-card {
+        padding: 1rem;
+    }
+    
+    .search-card .row {
+        align-items: stretch;
+    }
+    
+    .search-card .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .search-card .col-md-2,
+    .search-card .col-md-3 {
+        padding: 0;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="d-flex h-100" id="wrapper">
+        <!-- Sidebar -->
+        <div class="border-end bg-primary-dark" id="sidebar-wrapper">
+            <div class="sidebar-heading text-center py-4">
+                <img src="../img/logo.jpg" alt="Logo" class="logo-img">
+                <h4 class="text-white mt-2">Kamul Inter</h4>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="dashboard.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-tachometer-alt me-2"></i> Tableau de bord
+                </a>
+                <a href="clients.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-users me-2"></i> Clients
+                </a>
+                <a href="chambre.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-bed me-2"></i> Catalogues
+                </a>
+                <a href="reservation.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-calendar-check me-2"></i> Réservations
+                </a>
+                <a href="commande-chambre.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-clipboard-list me-2"></i> Commandes de Chambre
+                </a>
+                <a href="restauration.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-utensils me-2"></i> Stock
+                </a>
+                <a href="paiement.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-credit-card me-2"></i> Facturation
+                </a>
+                <a href="tarif.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-tags me-2"></i> Articles
+                </a>
+                <a href="utilisateur.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user-shield me-2"></i> Utilisateurs
+                </a>
+                <a href="societe.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-building me-2"></i> Société
+                </a>
+                <a href="site.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-map-marker-alt me-2"></i> Sites
+                </a>
+                <a href="type-chambre.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-bed me-2"></i> Types de Catalogue
+                </a>
+                <a href="rapport.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-chart-line me-2"></i> Rapports
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-cog me-2"></i> Paramètres
+                </a>
+            </div>
+        </div>
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="flex-fill h-100 d-flex flex-column">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom flex-shrink-0">
+                <div class="container-fluid">
+                    <button class="btn btn-primary-light" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="fw-bold mb-0 ms-3 d-flex align-items-center">[PAGE_TITLE]</h2>
+                    <div class="ms-auto d-flex align-items-center gap-3">
+                        <span id="user-info" class="fw-semibold text-primary"></span>
+                        <button class="btn btn-outline-danger btn-sm" id="logout-btn" title="Déconnexion"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                    </div>
+                </div>
+            </nav>
+            <div class="container-fluid p-4 content-scrollable">
+                <!-- Barre de recherche et filtres -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="search-card">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" placeholder="Rechercher..." id="searchInput">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <select class="form-select" id="filter1">
+                                            <option value="">Filtre 1</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <select class="form-select" id="filter2">
+                                            <option value="">Filtre 2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalAdd">
+                                            <i class="fas fa-plus me-2"></i>Ajouter
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <div class="dropdown">
+                                            <button class="btn btn-primary w-100 dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fas fa-download me-2"></i>Exporter
+                                            </button>
+                                            <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+                                                <li><a class="dropdown-item" href="#" id="exportExcel"><i class="fas fa-file-excel me-2"></i>Excel (.xlsx)</a></li>
+                                                <li><a class="dropdown-item" href="#" id="exportPDF"><i class="fas fa-file-pdf me-2"></i>PDF</a></li>
+                                                <li><a class="dropdown-item" href="#" id="exportCSV"><i class="fas fa-file-csv me-2"></i>CSV</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item" href="#" id="exportFiltered"><i class="fas fa-filter me-2"></i>Exporter filtré</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contenu principal -->
+                <div class="row mb-4">
+                    <div class="col-xl-12 col-lg-12 mx-auto">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0 fw-bold">[TABLE_TITLE]</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped" id="mainTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Colonne 1</th>
+                                                <th>Colonne 2</th>
+                                                <th>Colonne 3</th>
+                                                <th style="width: 180px;">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Le contenu sera ajouté dynamiquement -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bibliothèques d'export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/validation-utils.js"></script>
+    <script src="../js/image-utils.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script src="../js/export-utils.js"></script>
+    <script src="../js/[PAGE_SCRIPT].js"></script>
+</body>
+</html>

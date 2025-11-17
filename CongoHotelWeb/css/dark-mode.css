@@ -1,0 +1,1627 @@
+/* ========================================================
+   CONGO HOTEL - MODE SOMBRE GLOBAL
+   Styles pour le mode sombre sur toute la plateforme
+   IMPORTANT: Ce fichier doit être chargé APRÈS buttons-redesign.css
+======================================================== */
+
+/* ========== BASE - MODE SOMBRE ========== */
+.dark-mode {
+    background: #1a1a1a !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode * {
+    border-color: #404040 !important;
+}
+
+/* Redéfinition des variables CSS pour remplacer le bleu */
+.dark-mode {
+    --primary: #404040 !important;
+    --primary-light: #505050 !important;
+    --primary-dark: #3a3a3a !important;
+    --primary-lighter: #404040 !important;
+    --primary-gradient: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%) !important;
+    --primary-blue: #404040 !important;
+    --primary-blue-light: #505050 !important;
+    --primary-blue-dark: #3a3a3a !important;
+    --primary-blue-lighter: #404040 !important;
+    --primary-blue-lightest: #404040 !important;
+    --btn-primary: #404040 !important;
+    --btn-primary-hover: #505050 !important;
+    --btn-primary-light: #505050 !important;
+    /* Variables pour badges - remplacer les couleurs claires */
+    --success-light: #404040 !important;
+    --warning-light: #404040 !important;
+    --info-light: #404040 !important;
+    --danger-light: #404040 !important;
+}
+
+/* ========== SIDEBAR ========== */
+.dark-mode .sidebar {
+    background: #2d2d2d !important;
+    border-right: 1px solid #404040 !important;
+}
+
+.dark-mode .sidebar-header {
+    background: #1f1f1f !important;
+    border-bottom: 1px solid #404040 !important;
+}
+
+.dark-mode .sidebar-header h4 {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .menu-item {
+    color: #b0b0b0 !important;
+    border-left: 3px solid transparent !important;
+}
+
+/* Supprimer les fonds orange des éléments de menu */
+.dark-mode .menu-item.active[style*="background"],
+.dark-mode .menu-item.active[style*="ff6b35"],
+.dark-mode .menu-item.active[style*="f59e0b"],
+.dark-mode .menu-item[style*="background"][style*="orange"] {
+    background: #3a3a3a !important;
+    border-left-color: transparent !important;
+}
+
+.dark-mode .menu-item:hover {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .menu-item.active {
+    background: #3a3a3a !important;
+    color: #ffffff !important;
+    border-left: 3px solid transparent !important;
+}
+
+/* ========== MAIN CONTENT ========== */
+.dark-mode .main-content {
+    background: #1a1a1a !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .content-area {
+    background: #1a1a1a !important;
+}
+
+/* ========== HEADER ========== */
+.dark-mode .top-header {
+    background: #2d2d2d !important;
+    border-bottom: 1px solid #404040 !important;
+}
+
+.dark-mode .top-header h1 {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .header-title-icon {
+    color: #9ca3af !important;
+}
+
+.dark-mode .user-info {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+    color: #e0e0e0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark-mode .user-info:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+    border-color: #505050 !important;
+    transform: translateY(-1px) !important;
+}
+
+.dark-mode .user-avatar {
+    background: linear-gradient(135deg, #4a4a4a 0%, #5a5a5a 100%) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark-mode .user-name {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.dark-mode .user-role {
+    color: #b0b0b0 !important;
+    font-weight: 500 !important;
+}
+
+.dark-mode .btn-logout {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .btn-logout:hover {
+    background: #c82333 !important;
+}
+
+/* ========== CARDS ET SECTIONS ========== */
+.dark-mode .settings-section,
+.dark-mode .modern-card,
+.dark-mode .card {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #404040 !important;
+}
+
+.dark-mode .settings-section h5,
+.dark-mode .card-header-modern h5,
+.dark-mode .card-header h5 {
+    color: #ffffff !important;
+    border-bottom-color: #404040 !important;
+}
+
+.dark-mode .card-body {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .card-header-modern {
+    background: #1f1f1f !important;
+    border-bottom: 1px solid #404040 !important;
+}
+
+/* ========== FORMULAIRES ========== */
+.dark-mode .form-control,
+.dark-mode .form-select,
+.dark-mode input[type="text"],
+.dark-mode input[type="email"],
+.dark-mode input[type="password"],
+.dark-mode input[type="date"],
+.dark-mode input[type="number"],
+.dark-mode input[type="time"],
+.dark-mode textarea,
+.dark-mode select {
+    background: #3a3a3a !important;
+    border: 1px solid #505050 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .form-control::placeholder,
+.dark-mode .form-select::placeholder,
+.dark-mode input::placeholder {
+    color: #808080 !important;
+    opacity: 1 !important;
+}
+
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus,
+.dark-mode input:focus,
+.dark-mode textarea:focus,
+.dark-mode select:focus {
+    background: #4a4a4a !important;
+    border-color: #6b7280 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 0.2rem rgba(107, 114, 128, 0.3) !important;
+}
+
+.dark-mode .form-label,
+.dark-mode label {
+    color: #d0d0d0 !important;
+    font-weight: 500 !important;
+}
+
+.dark-mode label.form-label {
+    color: #d0d0d0 !important;
+}
+
+/* Labels dans les modals et formulaires - meilleur contraste */
+.dark-mode .modal-body label,
+.dark-mode .modal-body .form-label,
+.dark-mode form label,
+.dark-mode .form-modern label,
+.dark-mode .form-label,
+.dark-mode label:not(.form-check-label) {
+    color: #d0d0d0 !important;
+    font-weight: 500 !important;
+}
+
+/* Petits textes et text-muted dans les formulaires */
+.dark-mode .modal-body .text-muted,
+.dark-mode form .text-muted,
+.dark-mode .form-text,
+.dark-mode small.text-muted {
+    color: #a0a0a0 !important;
+}
+
+/* Textes d'aide dans les formulaires */
+.dark-mode .modal-body small,
+.dark-mode form small {
+    color: #b0b0b0 !important;
+}
+
+/* Icônes dans les inputs (calendrier, horloge, etc.) */
+.dark-mode .input-group-text,
+.dark-mode .input-group-prepend,
+.dark-mode .input-group-append {
+    background: #404040 !important;
+    border: 1px solid #505050 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .input-group .form-control {
+    border-left: none !important;
+}
+
+.dark-mode .input-group-prepend .input-group-text {
+    border-right: none !important;
+}
+
+/* Icônes FontAwesome dans les inputs */
+.dark-mode .form-control + i,
+.dark-mode input + i,
+.dark-mode .fa-calendar,
+.dark-mode .fa-clock,
+.dark-mode .fa-calendar-alt {
+    color: #b0b0b0 !important;
+}
+
+/* Placeholder plus visible */
+.dark-mode .form-control::placeholder,
+.dark-mode input::placeholder {
+    color: #808080 !important;
+    opacity: 1 !important;
+}
+
+/* Options dans les select */
+.dark-mode select option {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode select option:checked {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .form-check-label {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .form-check-input {
+    background-color: #404040 !important;
+    border-color: #555555 !important;
+}
+
+.dark-mode .form-check-input:checked {
+    background-color: #6b7280 !important;
+    border-color: #6b7280 !important;
+}
+
+/* ========== BOUTONS ========== */
+.dark-mode .btn-modern-outline {
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+    background: transparent !important;
+}
+
+.dark-mode .btn-modern-outline:hover {
+    background: #404040 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+/* Tous les boutons primaires - remplacer le bleu par gris */
+.dark-mode .btn-modern-primary,
+.dark-mode .btn-primary,
+.dark-mode button.btn-primary,
+.dark-mode button.btn-modern-primary,
+.dark-mode input[type="submit"].btn-primary,
+.dark-mode input[type="button"].btn-primary {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark-mode .btn-modern-primary:hover,
+.dark-mode .btn-primary:hover,
+.dark-mode button.btn-primary:hover,
+.dark-mode button.btn-modern-primary:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .btn-modern-primary:active,
+.dark-mode .btn-primary:active,
+.dark-mode .btn-modern-primary:focus,
+.dark-mode .btn-primary:focus {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons dans les formulaires et modals */
+.dark-mode form .btn-primary,
+.dark-mode form .btn-modern-primary,
+.dark-mode .modal-body .btn-primary,
+.dark-mode .modal-body .btn-modern-primary,
+.dark-mode .modal-footer .btn-primary,
+.dark-mode .modal-footer .btn-modern-primary,
+.dark-mode .search-filter-bar .btn-primary,
+.dark-mode .search-filter-bar .btn-modern-primary {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+}
+
+.dark-mode form .btn-primary:hover,
+.dark-mode form .btn-modern-primary:hover,
+.dark-mode .modal-body .btn-primary:hover,
+.dark-mode .modal-body .btn-modern-primary:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons outline primary - remplacer le bleu - TOUS les contextes */
+.dark-mode body .btn-outline-primary,
+.dark-mode .btn-outline-primary,
+.dark-mode button.btn-outline-primary,
+.dark-mode .modal-body .btn-outline-primary,
+.dark-mode form .btn-outline-primary,
+.dark-mode .btn-modern-outline.btn-outline-primary,
+.dark-mode .btn-outline.btn-outline-primary,
+.dark-mode #scanBtn,
+.dark-mode button#scanBtn,
+.dark-mode body button.btn-outline-primary,
+.dark-mode body .modal-body .btn-outline-primary {
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    /* Forcer la suppression du fond blanc */
+    background-image: none !important;
+}
+
+/* Double override pour s'assurer que le fond blanc est remplacé */
+body.dark-mode .btn-outline-primary,
+body.dark-mode button.btn-outline-primary {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.dark-mode .btn-outline-primary:hover,
+.dark-mode button.btn-outline-primary:hover,
+.dark-mode .modal-body .btn-outline-primary:hover,
+.dark-mode form .btn-outline-primary:hover,
+.dark-mode .btn-outline-primary:focus,
+.dark-mode .modal-body .btn-outline-primary:focus,
+.dark-mode form .btn-outline-primary:focus {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons outline secondary - TOUS les contextes */
+.dark-mode body .btn-outline-secondary,
+.dark-mode .btn-outline-secondary,
+.dark-mode button.btn-outline-secondary,
+.dark-mode .modal-body .btn-outline-secondary,
+.dark-mode form .btn-outline-secondary,
+.dark-mode body .btn-modern-outline,
+.dark-mode .btn-modern-outline,
+.dark-mode .btn-outline,
+.dark-mode #browseBtn,
+.dark-mode button#browseBtn,
+.dark-mode body button.btn-outline-secondary,
+.dark-mode body .modal-body .btn-outline-secondary {
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    /* Forcer la suppression du fond blanc */
+    background-image: none !important;
+}
+
+/* Double override pour s'assurer que le fond blanc est remplacé */
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .btn-modern-outline,
+body.dark-mode button.btn-outline-secondary {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.dark-mode .btn-outline-secondary:hover,
+.dark-mode button.btn-outline-secondary:hover,
+.dark-mode .modal-body .btn-outline-secondary:hover,
+.dark-mode form .btn-outline-secondary:hover,
+.dark-mode .btn-modern-outline:hover,
+.dark-mode .btn-outline:hover,
+.dark-mode .btn-outline-secondary:focus,
+.dark-mode .modal-body .btn-outline-secondary:focus {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons outline danger */
+.dark-mode .btn-outline-danger,
+.dark-mode button.btn-outline-danger,
+.dark-mode .modal-body .btn-outline-danger {
+    border-color: #dc3545 !important;
+    color: #e0e0e0 !important;
+    background: transparent !important;
+}
+
+.dark-mode .btn-outline-danger:hover,
+.dark-mode button.btn-outline-danger:hover,
+.dark-mode .modal-body .btn-outline-danger:hover {
+    background: #dc3545 !important;
+    border-color: #c82333 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons success, warning, danger dans les modals */
+.dark-mode .modal-body .btn-success,
+.dark-mode .modal-body button.btn-success,
+.dark-mode form .btn-success {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+}
+
+.dark-mode .modal-body .btn-success:hover,
+.dark-mode .modal-body button.btn-success:hover,
+.dark-mode form .btn-success:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+}
+
+.dark-mode .modal-body .btn-warning,
+.dark-mode .modal-body button.btn-warning,
+.dark-mode form .btn-warning {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+}
+
+.dark-mode .modal-body .btn-warning:hover,
+.dark-mode .modal-body button.btn-warning:hover,
+.dark-mode form .btn-warning:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+}
+
+.dark-mode .modal-body .btn-danger,
+.dark-mode .modal-body button.btn-danger,
+.dark-mode form .btn-danger {
+    background: #5a3a3a !important;
+    background-color: #5a3a3a !important;
+    color: #ffffff !important;
+    border-color: #6b4a4a !important;
+}
+
+.dark-mode .modal-body .btn-danger:hover,
+.dark-mode .modal-body button.btn-danger:hover,
+.dark-mode form .btn-danger:hover {
+    background: #6b4a4a !important;
+    background-color: #6b4a4a !important;
+    border-color: #7b5a5a !important;
+}
+
+/* Tous les boutons dans les formulaires - override général pour forcer les couleurs */
+.dark-mode form .btn:not(.btn-primary):not(.btn-modern-primary),
+.dark-mode .modal-body .btn:not(.btn-primary):not(.btn-modern-primary),
+.dark-mode form button.btn:not(.btn-primary):not(.btn-modern-primary),
+.dark-mode .modal-body button.btn:not(.btn-primary):not(.btn-modern-primary) {
+    color: #e0e0e0 !important;
+}
+
+/* Override pour tous les boutons avec styles inline ou fond blanc */
+.dark-mode .modal-body .btn[style*="background"],
+.dark-mode form .btn[style*="background"],
+.dark-mode .modal-body button[style*="background"],
+.dark-mode form button[style*="background"],
+.dark-mode .btn-outline-primary[style*="background"],
+.dark-mode .btn-outline-secondary[style*="background"] {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+/* Forcer la suppression du fond blanc sur tous les boutons outline - avec plus de spécificité */
+.dark-mode button.btn-outline-primary,
+.dark-mode button.btn-outline-secondary,
+.dark-mode button.btn-outline-success,
+.dark-mode button.btn-outline-danger,
+.dark-mode button.btn-modern-outline,
+.dark-mode .btn-outline-primary,
+.dark-mode .btn-outline-secondary,
+.dark-mode .btn-outline-success,
+.dark-mode .btn-outline-danger,
+.dark-mode .btn-modern-outline,
+.dark-mode .modal-body .btn-outline-primary,
+.dark-mode .modal-body .btn-outline-secondary,
+.dark-mode form .btn-outline-primary,
+.dark-mode form .btn-outline-secondary {
+    background: transparent !important;
+    background-color: transparent !important;
+    /* Override le background: white de buttons-redesign.css */
+    background-image: none !important;
+}
+
+/* Règles encore plus spécifiques pour les boutons dans les formulaires */
+.dark-mode form button.btn-outline-primary,
+.dark-mode form button.btn-outline-secondary,
+.dark-mode .modal-body button.btn-outline-primary,
+.dark-mode .modal-body button.btn-outline-secondary {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Exception: si c'est un bouton submit ou primary, garder le fond */
+.dark-mode .btn-outline-primary[type="submit"],
+.dark-mode .btn-outline-primary.btn-primary {
+    background: #404040 !important;
+    background-color: #404040 !important;
+}
+
+/* Forcer les couleurs pour tous les types de boutons dans formulaires - PRIORITÉ MAXIMALE */
+.dark-mode form .btn-primary,
+.dark-mode .modal-body .btn-primary,
+.dark-mode form .btn-modern-primary,
+.dark-mode .modal-body .btn-modern-primary,
+.dark-mode form button.btn-primary,
+.dark-mode .modal-body button.btn-primary,
+.dark-mode form button.btn-modern-primary,
+.dark-mode .modal-body button.btn-modern-primary,
+.dark-mode form button[type="submit"].btn-primary,
+.dark-mode .modal-body button[type="submit"].btn-primary {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+    /* Override tous les styles précédents */
+    background-image: none !important;
+}
+
+.dark-mode form .btn-primary:hover,
+.dark-mode .modal-body .btn-primary:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+}
+
+.dark-mode form .btn-outline-primary,
+.dark-mode .modal-body .btn-outline-primary {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode form .btn-outline-primary:hover,
+.dark-mode .modal-body .btn-outline-primary:hover {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode form .btn-outline-secondary,
+.dark-mode .modal-body .btn-outline-secondary {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode form .btn-outline-secondary:hover,
+.dark-mode .modal-body .btn-outline-secondary:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons outline success */
+.dark-mode .btn-outline-success,
+.dark-mode .modal-body .btn-outline-success {
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+    background: transparent !important;
+}
+
+.dark-mode .btn-outline-success:hover,
+.dark-mode .modal-body .btn-outline-success:hover {
+    background: #404040 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons avec icônes bleues */
+.dark-mode .btn i[class*="fa-"] {
+    color: inherit !important;
+}
+
+/* Dégradés bleus remplacés par des gris */
+.dark-mode [style*="linear-gradient"][style*="3b82f6"],
+.dark-mode [style*="linear-gradient"][style*="2563eb"],
+.dark-mode [style*="linear-gradient"][style*="1e40af"] {
+    background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%) !important;
+}
+
+/* ========== TABLEAUX ========== */
+.dark-mode .modern-table {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modern-table thead th {
+    background: #1f1f1f !important;
+    color: #ffffff !important;
+    border-bottom-color: #404040 !important;
+}
+
+.dark-mode .modern-table tbody td {
+    border-bottom-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modern-table tbody tr:hover {
+    background: #3a3a3a !important;
+}
+
+.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+    background: #252525 !important;
+}
+
+/* ========== BADGES ========== */
+.dark-mode .badge {
+    color: #ffffff !important;
+}
+
+/* ========== MODALS ========== */
+.dark-mode .modal-content {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #404040 !important;
+}
+
+.dark-mode .modal-header {
+    background: #1f1f1f !important;
+    border-bottom: 1px solid #404040 !important;
+}
+
+/* Override pour les headers avec gradients bleus */
+.dark-mode .modal-header[style*="linear-gradient"],
+.dark-mode .modal-header[style*="3b82f6"],
+.dark-mode .modal-header[style*="2563eb"] {
+    background: #1f1f1f !important;
+    border-bottom: 1px solid #404040 !important;
+}
+
+.dark-mode .modal-title {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.dark-mode .modal-body {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+/* Override pour les modals avec fond blanc ou gradient clair */
+.dark-mode .modal-body[style*="background"],
+.dark-mode .modal-body[style*="linear-gradient"][style*="fff"],
+.dark-mode .modal-body[style*="linear-gradient"][style*="f8f9fa"] {
+    background: #2d2d2d !important;
+}
+
+/* Texte dans les modals */
+.dark-mode .modal-body * {
+    color: inherit;
+}
+
+.dark-mode .modal-body p,
+.dark-mode .modal-body span,
+.dark-mode .modal-body div {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modal-footer {
+    background: #1f1f1f !important;
+    border-top: 1px solid #404040 !important;
+}
+
+/* Boutons dans les modals - meilleur contraste */
+.dark-mode .modal-footer .btn-secondary,
+.dark-mode .modal-footer .btn {
+    color: #ffffff !important;
+}
+
+.dark-mode .modal-footer .btn-secondary {
+    background: #505050 !important;
+    border-color: #606060 !important;
+}
+
+.dark-mode .modal-footer .btn-secondary:hover {
+    background: #606060 !important;
+    border-color: #707070 !important;
+}
+
+/* Tous les boutons dans les modals - body inclus - override pour outline */
+.dark-mode .modal-body .btn-outline-primary,
+.dark-mode .modal-body .btn-outline-secondary,
+.dark-mode .modal-body .btn-outline-danger,
+.dark-mode .modal-body .btn-outline-success,
+.dark-mode .modal-body .btn-secondary {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modal-body .btn-secondary {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .modal-body .btn-secondary:hover {
+    background: #606060 !important;
+    background-color: #606060 !important;
+    border-color: #707070 !important;
+}
+
+.dark-mode .btn-close {
+    filter: invert(1);
+}
+
+/* ========== STATS CARDS ========== */
+.dark-mode .stat-card {
+    background: #2d2d2d !important;
+    border: 1px solid #404040 !important;
+}
+
+.dark-mode .stat-value {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .stat-label {
+    color: #cbd5e1 !important;
+}
+
+/* ========== SEARCH AND FILTER ========== */
+.dark-mode .search-filter-bar {
+    background: #2d2d2d !important;
+    border: 1px solid #404040 !important;
+}
+
+.dark-mode .custom-report-section {
+    background: #2d2d2d !important;
+    border: 1px solid #404040 !important;
+}
+
+/* ========== TEXT COLORS ========== */
+.dark-mode h1, .dark-mode h2, .dark-mode h3,
+.dark-mode h4, .dark-mode h5, .dark-mode h6 {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode p, .dark-mode span, .dark-mode div {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .text-muted {
+    color: #b0b0b0 !important;
+}
+
+.dark-mode code {
+    background: #3a3a3a !important;
+    color: #e0e0e0 !important;
+}
+
+/* Liens en mode sombre */
+.dark-mode a { color: #b0b0b0 !important; }
+.dark-mode a:hover { color: #ffffff !important; text-decoration: underline; }
+
+/* Placeholders lisibles */
+.dark-mode ::placeholder { color: #808080 !important; opacity: 1; }
+
+/* Badges clairs dans le sombre */
+.dark-mode .badge.bg-light, .dark-mode .badge.bg-white {
+    background: #3a3a3a !important;
+    color: #e0e0e0 !important;
+}
+
+/* Badges/chips statut pastel: texte clair pour meilleur contraste sur fond sombre */
+.dark-mode .badge:not(.bg-primary):not(.bg-success):not(.bg-danger):not(.bg-warning):not(.bg-info),
+.dark-mode .status-badge,
+.dark-mode .chip {
+    color: #e0e0e0 !important;
+    border: 1px solid #404040 !important;
+}
+
+/* Texte atténué dans les cartes sombres (mode sombre): utiliser gris moyen lisible */
+.dark-mode .card .text-muted,
+.dark-mode .modern-card .text-muted,
+.dark-mode .settings-section .text-muted {
+    color: #b0b0b0 !important;
+}
+
+/* Items de notifications (sur cartes sombres) */
+.dark-mode .notifications-list,
+.dark-mode .notification-item,
+.dark-mode .notification-item * {
+    color: #e0e0e0 !important;
+}
+
+/* Boutons outline secondaires */
+.dark-mode .btn-outline-secondary { border-color: #94a3b8 !important; color: #e5e7eb !important; }
+.dark-mode .btn-outline-secondary:hover { background: #6b7280 !important; color: #ffffff !important; }
+
+/* Inputs disabled/readonly */
+.dark-mode .form-control[readonly],
+.dark-mode .form-control:disabled {
+    background: #3a3a3a !important;
+    color: #d1d5db !important;
+    border-color: #505050 !important;
+}
+
+/* ========== BREADCRUMB ========== */
+.dark-mode .breadcrumb {
+    background: #2d2d2d !important;
+}
+
+.dark-mode .breadcrumb-item a {
+    color: #b0b0b0 !important;
+}
+
+.dark-mode .breadcrumb-item a:hover {
+    color: #ffffff !important;
+}
+
+/* ========== PAGINATION ========== */
+.dark-mode .pagination .page-link {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .pagination .page-link:hover {
+    background: #3a3a3a !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .pagination .page-item.active .page-link {
+    background: #505050 !important;
+    border-color: #606060 !important;
+    color: #ffffff !important;
+}
+
+/* ========== ALERTS ========== */
+.dark-mode .alert {
+    background: #404040 !important;
+    border-color: #555555 !important;
+    color: #e0e0e0 !important;
+}
+
+/* ========== DROPDOWN ========== */
+.dark-mode .dropdown-menu {
+    background: #2d2d2d !important;
+    border: 1px solid #404040 !important;
+}
+
+.dark-mode .dropdown-item {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .dropdown-item:hover {
+    background: #3a3a3a !important;
+    color: #ffffff !important;
+}
+
+/* ========== TOOLTIP ========== */
+.dark-mode .tooltip .tooltip-inner {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+/* ========== ANIMATION DE TRANSITION ========== */
+.dark-mode *,
+.dark-mode *::before,
+.dark-mode *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* ========== OVERRIDES SPÉCIFIQUES ========== */
+.dark-mode .toggle-sidebar-btn {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .user-avatar {
+    background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%) !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ========== INDICATEUR MODE SOMBRE ========== */
+.dark-mode-indicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #404040;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode-indicator.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dark-mode-indicator.dark {
+    background: #ff6b35;
+}
+
+/* ========== OVERRIDES POUR STYLES INLINE DANS TOUTES LES PAGES ========== */
+
+/* Barres de recherche et filtres */
+.dark-mode .search-filter-bar {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+/* Cartes de statistiques (dashboard) */
+.dark-mode .stat-card {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .stat-card::before {
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%) !important;
+}
+
+.dark-mode .stat-value {
+    color: #ffffff !important;
+}
+
+.dark-mode .stat-label {
+    color: #b0b0b0 !important;
+}
+
+/* Cartes de rapports */
+.dark-mode .report-card {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .report-card h6 {
+    color: #ffffff !important;
+}
+
+/* Section rapport personnalisé */
+.dark-mode .custom-report-section {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+.dark-mode .custom-report-section .card-header-modern h5 {
+    color: #ffffff !important;
+}
+
+.dark-mode .custom-report-section .form-control,
+.dark-mode .custom-report-section .form-select {
+    background: #3a3a3a !important;
+    border-color: #505050 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .custom-report-section label {
+    color: #d0d0d0 !important;
+    font-weight: 500 !important;
+}
+
+.dark-mode .custom-report-section .form-control:focus,
+.dark-mode .custom-report-section .form-select:focus {
+    background: #4a4a4a !important;
+    border-color: #6b7280 !important;
+    color: #ffffff !important;
+}
+
+/* Search card et form-modern */
+.dark-mode .search-card .form-control,
+.dark-mode .search-card .form-select,
+.dark-mode .form-modern .form-control,
+.dark-mode .form-modern .form-select,
+.dark-mode .search-filter-bar .form-control,
+.dark-mode .search-filter-bar .form-select,
+.dark-mode .filter-item .form-control,
+.dark-mode .filter-item .form-select {
+    background: #3a3a3a !important;
+    border: 1px solid #505050 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .search-card label,
+.dark-mode .form-modern label,
+.dark-mode .search-filter-bar label,
+.dark-mode .filter-item label {
+    color: #d0d0d0 !important;
+    font-weight: 500 !important;
+}
+
+.dark-mode .search-card .form-control:focus,
+.dark-mode .search-card .form-select:focus,
+.dark-mode .form-modern .form-control:focus,
+.dark-mode .form-modern .form-select:focus,
+.dark-mode .search-filter-bar .form-control:focus,
+.dark-mode .search-filter-bar .form-select:focus,
+.dark-mode .filter-item .form-control:focus,
+.dark-mode .filter-item .form-select:focus {
+    background: #4a4a4a !important;
+    border-color: #6b7280 !important;
+    color: #ffffff !important;
+}
+
+/* Boutons dans les barres de recherche et filtres */
+.dark-mode .search-filter-bar .btn,
+.dark-mode .action-buttons-group .btn,
+.dark-mode .search-filter-bar .btn-modern-primary,
+.dark-mode .action-buttons-group .btn-modern-primary {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+}
+
+.dark-mode .search-filter-bar .btn:hover,
+.dark-mode .action-buttons-group .btn:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+    border-color: #606060 !important;
+}
+
+/* Tous les éléments avec fond blanc dans les pages */
+.dark-mode [style*="background: white"],
+.dark-mode [style*="background:white"],
+.dark-mode [style*="background-color: white"],
+.dark-mode [style*="background-color:white"],
+.dark-mode [style*="background:#fff"],
+.dark-mode [style*="background: #fff"],
+.dark-mode [style*="background:#ffffff"],
+.dark-mode [style*="background: #ffffff"] {
+    background: #2d2d2d !important;
+    background-color: #2d2d2d !important;
+}
+
+/* Dégradés avec blanc */
+.dark-mode [style*="linear-gradient"][style*="ffffff"],
+.dark-mode [style*="linear-gradient"][style*="#fff"],
+.dark-mode [style*="linear-gradient"][style*="#ffffff"] {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1f1f1f 100%) !important;
+}
+
+/* Sections de paramètres */
+.dark-mode .settings-section {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+.dark-mode .settings-section h5 {
+    color: #ffffff !important;
+    border-bottom-color: #404040 !important;
+}
+
+/* Override pour tous les styles inline de couleur de texte foncée */
+.dark-mode [style*="color: #111"],
+.dark-mode [style*="color:#111"],
+.dark-mode [style*="color: #1e"],
+.dark-mode [style*="color:#1e"],
+.dark-mode [style*="color: #0f"],
+.dark-mode [style*="color:#0f"] {
+    color: #e0e0e0 !important;
+}
+
+/* Textes dans les cartes en mode dark */
+.dark-mode .stat-card *,
+.dark-mode .report-card * {
+    color: inherit !important;
+}
+
+/* Boutons d'action dans les tableaux - remplacer le bleu */
+.dark-mode .btn-outline-primary.btn-sm,
+.dark-mode .btn-sm.btn-outline-primary,
+.dark-mode .table-actions .btn-outline-primary {
+    border-color: #6b7280 !important;
+    color: #e0e0e0 !important;
+    background: transparent !important;
+}
+
+.dark-mode .btn-outline-primary.btn-sm:hover,
+.dark-mode .btn-sm.btn-outline-primary:hover,
+.dark-mode .table-actions .btn-outline-primary:hover {
+    background: #404040 !important;
+    border-color: #808080 !important;
+    color: #ffffff !important;
+}
+
+/* Icônes dans les boutons d'action */
+.dark-mode .table-actions .btn i {
+    color: inherit !important;
+}
+
+/* ========== OVERRIDES GLOBAUX POUR TOUS LES ÉLÉMENTS BLEUS ========== */
+
+/* Tous les éléments utilisant var(--primary) ou var(--primary-gradient) */
+.dark-mode [style*="var(--primary)"],
+.dark-mode [style*="var(--primary-gradient)"] {
+    background: #404040 !important;
+    background-color: #404040 !important;
+}
+
+
+/* Badges primary - remplacer le bleu par du gris */
+.dark-mode .badge-primary,
+.dark-mode .bg-primary,
+.dark-mode .badge.bg-primary {
+    background: #404040 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* Badge modern primary */
+.dark-mode .badge-modern.badge-primary,
+.dark-mode .badge-modern {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* Badge modern avec couleurs spécifiques - remplacer les bleus par des gris */
+.dark-mode .badge-modern.badge-success {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .badge-modern.badge-warning {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .badge-modern.badge-info {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .badge-modern.badge-danger {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* Tous les badges modern - taille réduite */
+.dark-mode .badge-modern {
+    padding: 0.3rem 0.7rem !important;
+    font-size: 0.75rem !important;
+}
+
+/* Tous les badges - taille réduite */
+.dark-mode .badge {
+    padding: 0.25rem 0.6rem !important;
+    font-size: 0.7rem !important;
+}
+
+/* Tous les badges info et primary - remplacer le bleu */
+.dark-mode .badge.bg-info,
+.dark-mode .badge-info,
+.dark-mode .bg-info,
+.dark-mode .badge.bg-success,
+.dark-mode .badge.bg-warning {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* Badges utilisant var(--info-light) ou autres variables bleues */
+.dark-mode .badge-success[style*="--success"],
+.dark-mode .badge-warning[style*="--warning"],
+.dark-mode .badge-info[style*="--info"],
+.dark-mode .badge-success,
+.dark-mode .badge-warning,
+.dark-mode .badge-info {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* Override pour les badges qui utilisent var(--success-light) etc */
+.dark-mode .badge-modern.badge-success,
+.dark-mode .badge-modern.badge-info,
+.dark-mode .badge-modern.badge-warning {
+    background: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* Badges utilisant des variables CSS avec couleurs claires */
+.dark-mode .badge-success,
+.dark-mode .badge-warning,
+.dark-mode .badge-info,
+.dark-mode .badge-modern.badge-success,
+.dark-mode .badge-modern.badge-warning,
+.dark-mode .badge-modern.badge-info {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* Éléments avec classe stat-icon.blue ou report-icon.blue */
+.dark-mode .stat-icon.blue,
+.dark-mode .report-icon.blue,
+.dark-mode .quick-access-icon.blue {
+    background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%) !important;
+    color: #ffffff !important;
+}
+
+/* Liens et textes utilisant primary-blue */
+.dark-mode [class*="primary-blue"],
+.dark-mode [class*="primary"],
+.dark-mode .text-primary {
+    color: #b0b0b0 !important;
+}
+
+/* Sidebar avec gradient bleu */
+.dark-mode .sidebar {
+    background: #2d2d2d !important;
+}
+
+.dark-mode [style*="--bg-sidebar"] {
+    background: #2d2d2d !important;
+}
+
+/* Override pour modern-cloud-design.css */
+.dark-mode .stat-icon.blue,
+.dark-mode .quick-access-icon.blue {
+    background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%) !important;
+    color: #ffffff !important;
+}
+
+/* Icônes de notification - remplacer toutes les couleurs claires par des gris foncés */
+.dark-mode .notif-icon.blue,
+.dark-mode .notif-icon.green,
+.dark-mode .notif-icon.orange,
+.dark-mode .notif-icon.red,
+.dark-mode .notif-icon.purple,
+.dark-mode .notif-icon.yellow,
+.dark-mode .notif-icon.pink {
+    background: #404040 !important;
+    color: #b0b0b0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.95rem !important;
+    border-radius: 10px !important;
+}
+
+.dark-mode .notification-icon.blue,
+.dark-mode .notification-icon.green,
+.dark-mode .notification-icon.orange,
+.dark-mode .notification-icon.red,
+.dark-mode .notification-icon.bg-primary-light,
+.dark-mode .notification-icon.bg-success-light,
+.dark-mode .notification-icon.bg-warning-light,
+.dark-mode .notification-icon.bg-danger-light {
+    background: #404040 !important;
+    color: #b0b0b0 !important;
+}
+
+/* Notifications - alignement, couleurs et taille réduite */
+.dark-mode .notification-item {
+    align-items: center !important;
+    border-bottom-color: #404040 !important;
+    padding: 0.9rem 1rem !important;
+    gap: 0.75rem !important;
+}
+
+.dark-mode .notification-item:hover {
+    background: #3a3a3a !important;
+}
+
+.dark-mode .notif-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.dark-mode .notif-content p {
+    color: #e0e0e0 !important;
+    margin-bottom: 0.2rem !important;
+    font-size: 0.85rem !important;
+    line-height: 1.3 !important;
+}
+
+.dark-mode .notif-content small {
+    color: #b0b0b0 !important;
+    font-size: 0.75rem !important;
+}
+
+/* Tous les textes avec couleur primary-blue */
+.dark-mode [style*="color: var(--primary-blue)"],
+.dark-mode [style*="color:var(--primary-blue)"] {
+    color: #e0e0e0 !important;
+}
+
+/* Bordures avec primary-blue */
+.dark-mode [style*="border-color: var(--primary-blue)"],
+.dark-mode [style*="border-color:var(--primary-blue)"] {
+    border-color: #6b7280 !important;
+}
+
+/* Tous les boutons utilisant des variables primary */
+.dark-mode button[style*="--primary"],
+/* Boutons avec styles inline utilisant des variables ou couleurs bleues */
+.dark-mode .btn[style*="--primary"],
+.dark-mode .btn[style*="3b82f6"],
+.dark-mode .btn[style*="2563eb"],
+.dark-mode .btn-primary[style*="background"],
+.dark-mode .btn-modern-primary[style*="background"],
+.dark-mode button.btn-primary[style*="background"],
+.dark-mode button.btn-modern-primary[style*="background"],
+.dark-mode form .btn[style*="3b82f6"],
+.dark-mode .modal-body .btn[style*="3b82f6"],
+.dark-mode form button[style*="3b82f6"],
+.dark-mode .modal-body button[style*="3b82f6"] {
+    background: #404040 !important;
+    background-color: #404040 !important;
+    color: #ffffff !important;
+    border-color: #505050 !important;
+}
+
+.dark-mode .btn[style*="--primary"]:hover,
+.dark-mode .btn[style*="3b82f6"]:hover,
+.dark-mode .btn[style*="2563eb"]:hover,
+.dark-mode form .btn[style*="3b82f6"]:hover,
+.dark-mode .modal-body .btn[style*="3b82f6"]:hover {
+    background: #505050 !important;
+    background-color: #505050 !important;
+}
+
+.dark-mode .btn[style*="--primary"],
+.dark-mode a[style*="--primary"] {
+    background: #404040 !important;
+    border-color: #505050 !important;
+    color: #ffffff !important;
+}
+
+/* Override final pour tous les boutons dans les formulaires et modals */
+.dark-mode form .btn,
+.dark-mode .modal-body .btn,
+.dark-mode form button.btn,
+.dark-mode .modal-body button.btn {
+    color: #e0e0e0 !important;
+}
+
+/* Forcer les couleurs sur tous les boutons outline avec fond blanc dans buttons-redesign.css */
+body.dark-mode .btn-outline-primary,
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .btn-modern-outline,
+body.dark-mode form .btn-outline-primary,
+body.dark-mode .modal-body .btn-outline-primary,
+body.dark-mode form .btn-outline-secondary,
+body.dark-mode .modal-body .btn-outline-secondary,
+body.dark-mode button.btn-outline-primary,
+body.dark-mode button.btn-outline-secondary,
+body.dark-mode button.btn-modern-outline {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* RÈGLES ULTRA-SPÉCIFIQUES pour forcer les styles sur tous les boutons dans les formulaires */
+body.dark-mode form .d-flex button.btn-outline-primary,
+body.dark-mode form .d-flex button.btn-outline-secondary,
+body.dark-mode .modal-body form .d-flex button.btn-outline-primary,
+body.dark-mode .modal-body form .d-flex button.btn-outline-secondary,
+body.dark-mode .modal-body form .d-flex button.btn-primary,
+body.dark-mode .modal-body form button.btn-outline-primary,
+body.dark-mode .modal-body form button.btn-outline-secondary,
+body.dark-mode .modal-body form button.btn-primary,
+body.dark-mode form button[type="button"].btn-outline-primary,
+body.dark-mode form button[type="button"].btn-outline-secondary,
+body.dark-mode form button[type="submit"].btn-primary,
+body.dark-mode #form-client button.btn-outline-primary,
+body.dark-mode #form-client button.btn-outline-secondary,
+body.dark-mode #form-client button.btn-primary {
+    color: #e0e0e0 !important;
+    border-color: #6b7280 !important;
+}
+
+/* Progress bars avec couleurs bleues */
+.dark-mode .progress-bar {
+    background: linear-gradient(90deg, #4a4a4a 0%, #5a5a5a 100%) !important;
+}
+
+.dark-mode .progress-bar[style*="--primary-blue"],
+.dark-mode .progress-bar[style*="primary-blue"] {
+    background: linear-gradient(90deg, #4a4a4a 0%, #5a5a5a 100%) !important;
+}
+
+/* Section headers avec liens bleus */
+.dark-mode .section-header a {
+    color: #b0b0b0 !important;
+}
+
+.dark-mode .section-header a:hover {
+    color: #ffffff !important;
+}
+
+/* Quick access items */
+.dark-mode .quick-access-item {
+    background: #2d2d2d !important;
+    border-color: #404040 !important;
+}
+
+.dark-mode .quick-access-item span {
+    color: #e0e0e0 !important;
+}
+
+/* Tous les textes utilisant des variables primary dans modern-cloud-design */
+.dark-mode .stat-info h3 {
+    color: #ffffff !important;
+}
+
+.dark-mode .stat-info p {
+    color: #b0b0b0 !important;
+}
+
+/* Override pour tous les éléments avec des classes contenant "primary" */
+.dark-mode [class*="primary"]:not(.btn-primary):not(.badge-primary) {
+    color: inherit;
+}
+
+/* Spécifique pour les éléments qui utilisent var() dans leurs styles */
+.dark-mode *[style*="var(--primary"] {
+    color: #e0e0e0 !important;
+}
+
+/* Override pour modern-dashboard.css - éléments avec primary-gradient */
+.dark-mode .user-avatar,
+.dark-mode [style*="primary-gradient"] {
+    background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%) !important;
+}
+
+/* Tous les textes de titres dans les éléments sombres */
+.dark-mode .stat-card h1,
+.dark-mode .stat-card h2,
+.dark-mode .stat-card h3,
+.dark-mode .stat-card h4,
+.dark-mode .stat-card h5,
+.dark-mode .stat-card h6,
+.dark-mode .report-card h1,
+.dark-mode .report-card h2,
+.dark-mode .report-card h3,
+.dark-mode .report-card h4,
+.dark-mode .report-card h5,
+.dark-mode .report-card h6 {
+    color: #ffffff !important;
+}
+
+/* Alignement des colonnes de tableaux - STATUT centré */
+.dark-mode .modern-table th[style*="text-align"],
+.dark-mode .modern-table th {
+    text-align: left !important;
+}
+
+.dark-mode .modern-table th:has(+ .badge),
+.dark-mode .modern-table th:last-child {
+    text-align: center !important;
+}
+
+/* Colonne STATUT - alignement cohérent */
+.dark-mode .modern-table th:nth-child(6),
+.dark-mode .modern-table th:contains("Statut"),
+.dark-mode .modern-table thead th[data-col="statut"],
+.dark-mode table th:nth-child(6) {
+    text-align: center !important;
+}
+
+.dark-mode .modern-table tbody td:nth-child(6),
+.dark-mode table tbody td:nth-child(6) {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* Badges dans les tableaux - centrés et taille réduite */
+.dark-mode .modern-table tbody td .badge,
+.dark-mode .modern-table tbody td .badge-modern {
+    display: inline-block;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0.25rem 0.6rem !important;
+    font-size: 0.7rem !important;
+}
+
+/* Tableaux - taille réduite */
+.dark-mode .modern-table th {
+    padding: 0.75rem 0.9rem !important;
+    font-size: 0.85rem !important;
+}
+
+.dark-mode .modern-table tbody td {
+    padding: 0.7rem 0.9rem !important;
+    font-size: 0.85rem !important;
+}
+
+/* Icônes dans les tableaux - taille réduite */
+.dark-mode .table-actions .btn i {
+    font-size: 0.8rem !important;
+}
+
+.dark-mode .table-actions .btn {
+    min-width: 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0.4rem !important;
+}
+
+/* Tous les textes dans les sections sombres */
+.dark-mode .search-filter-bar *,
+.dark-mode .settings-section * {
+    color: inherit;
+}
+
+/* Form controls dans toutes les sections */
+.dark-mode .search-filter-bar .form-control,
+.dark-mode .search-filter-bar .form-select,
+.dark-mode .search-filter-bar input,
+.dark-mode .search-filter-bar select {
+    background: #3a3a3a !important;
+    border-color: #505050 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Override général pour tous les éléments avec classe card */
+.dark-mode .card,
+.dark-mode .card-body,
+.dark-mode .card-header {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border-color: #404040 !important;
+}
+
+.dark-mode .card-title,
+.dark-mode .card-header h5,
+.dark-mode .card-header h4,
+.dark-mode .card-header h3 {
+    color: #ffffff !important;
+}
+
+/* Tables dans les cartes */
+.dark-mode .card .table {
+    background: transparent !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .card .table th {
+    background: #1f1f1f !important;
+    color: #ffffff !important;
+    border-color: #404040 !important;
+}
+
+.dark-mode .card .table td {
+    border-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .card .table tbody tr:hover {
+    background: #3a3a3a !important;
+}
+
+

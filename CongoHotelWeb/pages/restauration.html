@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CongoHotel - Stock</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Modern Dashboard CSS -->
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        /* Styles spécifiques pour la page stock */
+        .table-actions {
+            display: flex !important;
+            gap: 0.5rem;
+            justify-content: flex-end !important;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-left: auto;
+        }
+        
+        .table-actions .btn {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 10px;
+            min-width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Alignement de la colonne Actions */
+        .modern-table td:last-child {
+            text-align: right !important;
+        }
+        
+        .modern-table thead th:last-child {
+            text-align: right !important;
+        }
+</style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+            </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item active">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Gestion du Stock</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <!-- Barre de recherche et filtres -->
+            <div class="row mb-3">
+                <div class="col-12">
+                    <div class="search-filter-bar">
+                        <div class="row g-2">
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" placeholder="Rechercher..." id="searchInput">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="siteFilter">
+                                    <option value="">Site</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="articleFilter">
+                                    <option value="">Article</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-modern-primary w-100" data-bs-toggle="modal" data-bs-target="#modalStock">
+                                    <i class="fas fa-plus me-2"></i>Ajouter Stock
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                
+                <div class="modal fade" id="modalStock" tabindex="-1" aria-labelledby="modalStockLabel" aria-hidden="true">
+                  <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="modalStockLabel">Ajouter un stock</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                      </div>
+                      <div class="modal-body">
+                        <form id="form-stock">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label for="nomSite" class="form-label">Site *</label>
+                                <select class="form-select" id="nomSite" name="nomSite" required>
+                                  <option value="" disabled selected>Sélectionner un site (obligatoire)</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <label for="libelleArticle" class="form-label">Article *</label>
+                                <select class="form-select" id="libelleArticle" name="libelleArticle" required>
+                                  <option value="" disabled selected>Sélectionner un article (obligatoire)</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <label for="quantiteStock" class="form-label">Quantité en stock *</label>
+                                <input type="number" class="form-control" id="quantiteStock" name="quantiteStock" required min="0" step="1" placeholder="Quantité en stock (obligatoire)">
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="mb-3">
+                                <label for="prixAchat" class="form-label">Prix d'achat *</label>
+                                <input type="number" class="form-control" id="prixAchat" name="prixAchat" required min="0" step="0.01" placeholder="Prix d'achat (obligatoire)">
+                              </div>
+                              <div class="mb-3">
+                                <label for="prixVenteHT" class="form-label">Prix de vente HT *</label>
+                                <input type="number" class="form-control" id="prixVenteHT" name="prixVenteHT" required min="0" step="0.01" placeholder="Prix de vente HT (obligatoire)">
+                              </div>
+                              <div class="mb-3">
+                                <label for="seuilAlerte" class="form-label">Seuil d'alerte *</label>
+                                <input type="number" class="form-control" id="seuilAlerte" name="seuilAlerte" required min="0" step="1" placeholder="Seuil d'alerte (obligatoire)">
+                              </div>
+                            </div>
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            <!-- Liste des stocks -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h5>Liste des Stocks</h5>
+                </div>
+                <div class="card-body-modern">
+                    <div class="table-responsive">
+                        <table class="modern-table" id="table-stocks">
+                            <thead>
+                                <tr>
+                                    <th>Site</th>
+                                    <th>Article</th>
+                                    <th>Quantité</th>
+                                    <th>Prix d'achat</th>
+                                    <th>Prix de vente HT</th>
+                                    <th>Seuil d'alerte</th>
+                                    <th>Date création</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Les stocks seront ajoutés ici dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/logout-handler.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script src="../js/restauration.js"></script>
+    
+    <script>
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            // Avatar avec initiales
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            
+            // Marquer le menu actif
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

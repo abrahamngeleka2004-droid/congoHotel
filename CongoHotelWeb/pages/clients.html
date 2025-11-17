@@ -1,0 +1,601 @@
+﻿<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CongoHotel - Clients</title>
+    <!-- Script pour appliquer le mode sombre immédiatement (évite le flash) -->
+    <script>
+        (function() {
+            try {
+                // Vérifier si le mode sombre est activé dans localStorage
+                let darkMode = false;
+                
+                // Vérifier d'abord dans appPreferences
+                const appPrefs = localStorage.getItem('appPreferences');
+                if (appPrefs) {
+                    try {
+                        const prefs = JSON.parse(appPrefs);
+                        if (typeof prefs.darkMode === 'boolean') {
+                            darkMode = prefs.darkMode;
+                        }
+                    } catch(e) {}
+                }
+                
+                // Fallback vers localStorage.darkMode
+                if (!darkMode && localStorage.getItem('darkMode') === 'true') {
+                    darkMode = true;
+                }
+                
+                // Appliquer immédiatement si le mode sombre est activé
+                if (darkMode) {
+                    // documentElement existe toujours, même avant le body
+                    document.documentElement.classList.add('dark-mode');
+                    
+                    // Ajouter au body s'il existe déjà, sinon attendre
+                    if (document.body) {
+                        document.body.classList.add('dark-mode');
+                    } else {
+                        // Observer pour ajouter la classe dès que body est créé
+                        const observer = new MutationObserver(function(mutations) {
+                            if (document.body) {
+                                document.body.classList.add('dark-mode');
+                                observer.disconnect();
+                            }
+                        });
+                        observer.observe(document.documentElement, { childList: true, subtree: true });
+                    }
+                }
+            } catch(e) {
+                // En cas d'erreur, continuer sans mode sombre
+            }
+        })();
+    </script>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Modern Dashboard CSS -->
+    <link rel="stylesheet" href="../css/modern-dashboard.css">
+    <link rel="stylesheet" href="../css/modern-cloud-design.css">
+    <link rel="stylesheet" href="../css/buttons-redesign.css">
+    <link rel="stylesheet" href="../css/tables-lists-improvements.css">
+    <link rel="stylesheet" href="../css/dark-mode.css">
+    
+    <style>
+        /* Styles spécifiques pour la page clients */
+        .search-filter-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            flex-wrap: nowrap;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+        
+        .filter-item label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0;
+        }
+
+        .filter-item input,
+        .filter-item select {
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .filter-item input:focus,
+        .filter-item select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .action-buttons-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+        
+        .action-buttons-group .btn {
+            height: fit-content;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+
+        /* Modal styles modernes */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border-bottom: none;
+            padding: 1.5rem 2rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) brightness(100);
+            opacity: 0.8;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        /* Mode dark - header modal */
+        .dark-mode .modal-header {
+            background: #1f1f1f !important;
+            border-bottom: 1px solid #404040 !important;
+        }
+        
+        /* Mode dark - body modal */
+        .dark-mode .modal-body {
+            background: #2d2d2d !important;
+        }
+
+        .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 1.5rem 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Styles pour le tableau de clients */
+        .table-actions {
+            display: flex !important;
+            gap: 0.5rem;
+            justify-content: flex-end !important;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-left: auto;
+        }
+
+        .table-actions .btn {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 10px;
+            min-width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Alignement de la colonne Actions */
+        #table-clients td:last-child,
+        .modern-table td:last-child {
+            text-align: right !important;
+        }
+        
+        #table-clients thead th:last-child,
+        .modern-table thead th:last-child {
+            text-align: right !important;
+        }
+        
+        @media (max-width: 768px) {
+            .search-filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .filter-item {
+                width: 100%;
+                min-width: unset;
+                max-width: unset;
+            }
+        }
+
+        /* Prévisualisation d'image */
+        #imagePreview {
+            margin-top: 1rem;
+        }
+
+        #imagePreview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .filter-group {
+                flex-direction: column;
+            }
+            
+            .filter-item {
+                width: 100%;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="../img/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+            <h4>Congo Hotel</h4>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="clients.html" class="menu-item active">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="chambre.html" class="menu-item">
+                <i class="fas fa-bed"></i>
+                <span>Catalogues</span>
+            </a>
+            <a href="reservation.html" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Réservations</span>
+            </a>
+            <a href="commande-chambre.html" class="menu-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="restauration.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span>Stock</span>
+            </a>
+            <a href="paiement.html" class="menu-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Facturation</span>
+            </a>
+            <a href="tarif.html" class="menu-item">
+                <i class="fas fa-tags"></i>
+                <span>Articles</span>
+            </a>
+            <a href="depenses.html" class="menu-item">
+                <i class="fas fa-receipt"></i>
+                <span>Dépenses</span>
+            </a>
+            <a href="utilisateur.html" class="menu-item">
+                <i class="fas fa-user-shield"></i>
+                <span>Utilisateurs</span>
+            </a>
+            <a href="societe.html" class="menu-item">
+                <i class="fas fa-building"></i>
+                <span>Sociétés</span>
+            </a>
+            <a href="site.html" class="menu-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sites</span>
+            </a>
+            <a href="type-chambre.html" class="menu-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Types Catalogue</span>
+            </a>
+            <a href="rapport.html" class="menu-item">
+                <i class="fas fa-file-chart-line"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="parametres.html" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Gestion des Clients</h1>
+            </div>
+            
+            <div class="header-actions">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">CH</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">Chargement...</span>
+                        <span class="user-role" id="user-role">...</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                </button>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-area">
+            <!-- Barre de recherche et filtres -->
+            <div class="search-filter-bar">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <input type="text" class="form-control" placeholder="Rechercher un client..." id="searchInput">
+                    </div>
+                    <div class="filter-item">
+                        <select class="form-select" id="genreFilter">
+                            <option value="">Tous les genres</option>
+                            <option value="Masculin">Masculin</option>
+                            <option value="Féminin">Féminin</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <select class="form-select" id="typeClientFilter">
+                            <option value="">Tous les types</option>
+                            <option value="ORDINAIRE">Ordinaire</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button class="btn btn-modern-primary" data-bs-toggle="modal" data-bs-target="#modalClient">
+                            <i class="fas fa-user-plus me-2"></i>Ajouter Client
+                        </button>
+                        <div class="dropdown">
+                            <button class="btn btn-modern-outline dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-download me-2"></i>Exporter
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+                                <li><a class="dropdown-item" href="#" id="exportExcel"><i class="fas fa-file-excel me-2"></i>Excel (.xlsx)</a></li>
+                                <li><a class="dropdown-item" href="#" id="exportPDF"><i class="fas fa-file-pdf me-2"></i>PDF</a></li>
+                                <li><a class="dropdown-item" href="#" id="exportCSV"><i class="fas fa-file-csv me-2"></i>CSV</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="exportFiltered"><i class="fas fa-filter me-2"></i>Exporter filtré</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <!-- Modal pour le formulaire client -->
+                <div class="modal fade" id="modalClient" tabindex="-1" aria-labelledby="modalClientLabel" aria-hidden="true">
+                  <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="modalClientLabel">Ajouter un client</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                      </div>
+                      <div class="modal-body">
+                        <form id="form-client">
+                          <div class="row h-100">
+                            <div class="col-md-6 d-flex flex-column">
+                              <div class="mb-3">
+                                <input type="text" class="form-control" id="nom" name="nom" required placeholder="Nom du client (obligatoire)">
+                              </div>
+                              <div class="mb-3">
+                                <input type="text" class="form-control" id="prenom" name="prenom" required placeholder="Prénom du client (obligatoire)">
+                              </div>
+                              <div class="mb-3">
+                                <select class="form-select" id="genre" name="genre" required>
+                                  <option value="" disabled selected>Genre du client (obligatoire)</option>
+                                  <option value="Masculin">Masculin</option>
+                                  <option value="Féminin">Féminin</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Email du client (optionnel)">
+                              </div>
+                              <div class="mb-3">
+                                <input type="tel" class="form-control" id="telephone" name="telephone" placeholder="Téléphone du client (obligatoire)" required>
+                              </div>
+                              <div class="mb-3">
+                                <select class="form-select" id="typeClient" name="typeClient" required>
+                                  <option value="" disabled selected>Type de client (obligatoire)</option>
+                                  <option value="ORDINAIRE">ORDINAIRE</option>
+                                  <option value="VIP">VIP</option>
+                                </select>
+                              </div>
+                              <div class="mb-3">
+                                <input type="date" class="form-control" id="dateNaissance" name="dateNaissance" required>
+                                <small class="form-text text-muted">Date de naissance (obligatoire)</small>
+                              </div>
+                              <div class="mt-auto"></div>
+                            </div>
+                            <div class="col-md-6 d-flex flex-column">
+                              <div class="mb-3">
+                                <label for="adresseClient" class="form-label">Adresse complète du client (optionnel)</label>
+                                <textarea class="form-control" id="adresseClient" name="adresseClient" placeholder="Adresse complète du client (optionnel)" rows="3"></textarea>
+                              </div>
+                              <div class="mb-3">
+                                <label for="pieceIdentite" class="form-label">Pièce d'identité (optionnel)</label>
+                                <div class="d-flex mb-2 align-items-center justify-content-start">
+                                  <button type="button" class="btn btn-outline-primary" id="scanBtn">
+                                    <i class="fas fa-scanner"></i> Scanner
+                                  </button>
+                                  <button type="button" class="btn btn-outline-secondary" id="browseBtn">
+                                    <i class="fas fa-folder-open"></i> Parcourir
+                                  </button>
+                                  <button type="submit" class="btn btn-primary">Enregistrer</button>
+                                </div>
+                                <input type="file" class="form-control" id="pieceIdentite" name="pieceIdentite" accept="image/*" style="display: none;">
+                                <div id="imagePreview" class="mt-2" style="display: none;">
+                                  <img id="previewImg" class="img-thumbnail" style="max-width: 200px; max-height: 150px;">
+                                  <button type="button" class="btn btn-sm btn-outline-danger mt-1" id="removeImageBtn">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            <!-- Liste des clients -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h5>Liste des Clients</h5>
+                </div>
+                <div class="card-body-modern">
+                    <div class="table-responsive">
+                        <table class="modern-table" id="table-clients">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Prénom</th>
+                                    <th>Genre</th>
+                                    <th>Email</th>
+                                    <th>Téléphone</th>
+                                    <th>Type</th>
+                                    <th>Date naissance</th>
+                                    <th>Adresse</th>
+                                    <th>Pièce ID</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Les clients seront ajoutés ici dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal pour les erreurs de validation -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="errorModalLabel">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Erreurs de validation
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="errorList" class="text-danger">
+                        <!-- Les erreurs seront affichées ici -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal pour la capture d'image -->
+    <div class="modal fade" id="captureModal" tabindex="-1" aria-labelledby="captureModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="captureModalLabel">Capturer une image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <video id="webcam" autoplay playsinline style="max-width: 100%; height: auto;"></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                        <div id="capturedImage" style="display: none;">
+                            <img id="capturedImg" class="img-fluid" style="max-width: 100%; height: auto;">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="capturePhotoBtn">Capturer</button>
+                    <button type="button" class="btn btn-success" id="usePhotoBtn" style="display: none;">Utiliser cette photo</button>
+                    <button type="button" class="btn btn-warning" id="retakeBtn" style="display: none;">Reprendre</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bibliothèques d'export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="../js/appearance-manager.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/logout-handler.js"></script>
+    <script src="../js/validation-utils.js"></script>
+    <script src="../js/image-utils.js"></script>
+    <script src="../js/session-manager.js"></script>
+    <script src="../js/export-utils.js"></script>
+    <script src="../js/clients.js"></script>
+    
+    <script>
+        // Toggle sidebar mobile
+        document.getElementById('toggleSidebar')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('show');
+        });
+
+        // Afficher les infos utilisateur
+        function displayUserInfo() {
+            const user = JSON.parse(sessionStorage.getItem('user') || '{}');
+            const prenom = user.prenomUtilisateur || user.PrenomUtilisateur || '';
+            const nom = user.nomUtilisateur || user.NomUtilisateur || '';
+            const role = user.nomRole || user.NomRole || '';
+            
+            document.getElementById('user-name').textContent = `${prenom} ${nom}`;
+            document.getElementById('user-role').textContent = role;
+            
+            // Avatar avec initiales
+            const initiales = (prenom[0] || '') + (nom[0] || '');
+            document.getElementById('user-avatar').textContent = initiales.toUpperCase();
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayUserInfo();
+            
+            // Marquer le menu actif
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
